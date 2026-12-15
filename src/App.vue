@@ -1,9 +1,48 @@
 <script setup>
+import { ref } from 'vue';
 import DataCard from './DataCard.vue';
+
+const courses = ref(['Vue Intro', 'Pinia', 'Router']);
+const drafts = ref([]);
+const refreshed = ref(0);
+
+function addCourse() {
+  courses.value.push(`Course ${courses.value.length + 1}`);
+}
+
+function createDraft() {
+  drafts.value.push(`Draft ${drafts.value.length + 1}`);
+}
 </script>
 
 <template>
-<main class="screen"><DataCard><template #header><h1>Catalog</h1></template><template #actions><button type="button">Refresh</button></template><p>Loaded items</p></DataCard></main>
+  <main class="screen">
+    <DataCard title="Courses" class="catalog">
+      <template #header>
+        <h1>Catalog <span class="badge">{{ courses.length }}</span></h1>
+      </template>
+      <ul>
+        <li v-for="course in courses" :key="course" class="course">{{ course }}</li>
+      </ul>
+      <template #actions>
+        <button type="button" class="refresh" @click="refreshed++">Refresh</button>
+        <button type="button" class="add" @click="addCourse">Add</button>
+        <span v-if="refreshed" class="refreshed">Refreshed {{ refreshed }}</span>
+      </template>
+    </DataCard>
+
+    <DataCard title="Drafts" class="drafts" :empty="drafts.length === 0">
+      <ul>
+        <li v-for="draft in drafts" :key="draft" class="draft">{{ draft }}</li>
+      </ul>
+      <template #empty>
+        <p>No drafts yet.</p>
+        <button type="button" class="create-draft" @click="createDraft">Create draft</button>
+      </template>
+    </DataCard>
+
+    <DataCard title="Archive" class="archive" empty />
+  </main>
 </template>
 
 <style scoped>
