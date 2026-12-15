@@ -1,24 +1,13 @@
-# Typed table component: собрать column config и безопасный доступ к данным строки
+# Typed table: column config and safe row access
 
-## Goal
-
-Усилить Vue-контракт через TypeScript: не спрятать смысл под типами, а сделать входы и выходы компонента честными.
-
-## What you are training
-
-- script setup lang="ts"
-- typed props/emits or generic helpers
-- no any in the public contract
+`src/App.vue` passes students and a column config to `src/DataTable.vue` and sorts the rows when a header is clicked.
 
 ## Task
 
-1. добавь TypeScript там, где это усиливает контракт
-2. опиши входные данные и результат явно
-3. не используй any в публичной части решения
+1. In `src/types.ts` describe `Column`: `key` is a field of `Row` (`keyof Row`), `label`, optional `align` (`left` or `right`) and `format(row)` returning a string. No `any`.
+2. In `src/DataTable.vue` type the props (`columns`, `rows`, optional `emptyText`, default `No rows`) and the `sort` event with a `Row` key.
+3. A cell shows `format(row)` or the value under `key`; `align: 'right'` adds the `align-right` class to the header and the cells; with no rows the table shows `.empty` across all columns; a header click emits `sort`.
 
-## Run locally
+The type checks live in `tests/types/`: every `// @ts-expect-error` there marks a mistake that must not compile.
 
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: the preview updates and the checks (types and tests) rerun every time you save a file.
