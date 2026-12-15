@@ -33,7 +33,7 @@ describe('store modules', () => {
   it('does not write into the permissions store when the role changes', async () => {
     const { auth, permissions } = await loadStores();
     const mutations = [];
-    permissions.$subscribe((mutation) => mutations.push(mutation), { flush: 'sync' });
+    permissions.$subscribe((mutation) => mutations.push(mutation.type), { flush: 'sync' });
     auth.promote();
     auth.reset();
     expect(mutations).toEqual([]);
