@@ -1,24 +1,12 @@
 # Topic 1.2 - Student Profile as an SFC
 
-## Goal
-
-This exercise turns a simple screen into a readable single-file component with template, script setup, and scoped styles living together.
-
-## What you are training
-
-- keep state and template in the same SFC without losing structure
-- use <script setup> as the default Vue 3 authoring style
-- read and edit a component from top to bottom
-
 ## Task
 
-1. Use studentProfile inside App.vue.
-2. Render the student name, role, current track, learning goal, skill focus, and button label.
-3. Keep the component as a real SFC with <script setup> and <style scoped>.
+`src/App.vue` has only the markup and the styles: there is no script block, the texts are `TODO`, and the styles are global.
 
-## Run locally
+1. Add a `<script setup>` block to `src/App.vue` that brings in `studentProfile` from `src/student-profile.js`.
+2. Replace every `TODO` with the matching field through `{{ }}`: `h1` shows the name, `.profile-card__role` shows the role, then `Текущий трек: …`, `Главная цель: …`, `Фокус навыков: …` and the only button with `ctaLabel`.
+3. Leave `.profile-card__eyebrow` with `EduTec Vue Student`.
+4. Make the styles apply to this component only.
 
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: the preview updates and the tests rerun every time you save a file.
