@@ -3,7 +3,7 @@ import { reactive } from 'vue';
 import { driftSeed } from './drift-seed.js';
 
 const cart = reactive({
-  ...driftSeed,
+  items: driftSeed.items.map(item => ({ ...item })),
 });
 
 const summary = reactive({
@@ -17,11 +17,17 @@ function addSecondItem() {
   summary.itemCount += 1;
   summary.ctaLabel = `Checkout (${summary.itemCount} items)`;
 }
+
+function removeFirstItem() {
+  cart.items[0].quantity = Math.max(0, cart.items[0].quantity - 1);
+  summary.total = cart.items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+}
 </script>
 
 <template>
   <section class="drift-screen">
-    <button type="button" @click="addSecondItem">Add second item</button>
+    <button type="button" class="add-second" @click="addSecondItem">Add second item</button>
+    <button type="button" class="remove-first" @click="removeFirstItem">Remove first item</button>
     <p>Items: {{ summary.itemCount }}</p>
     <p>Total: {{ summary.total }}</p>
     <p>{{ summary.ctaLabel }}</p>
