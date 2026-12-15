@@ -9,6 +9,10 @@ const screen = reactive({
 function setMode(mode) {
   screen.mode = mode;
 }
+
+function toggleHelp() {
+  screen.helpVisible = !screen.helpVisible;
+}
 </script>
 
 <template>
@@ -21,6 +25,7 @@ function setMode(mode) {
       <button type="button" @click="setMode('success')">Success</button>
     </div>
 
+    <button type="button" class="help-toggle" @click="toggleHelp">Help</button>
     <aside class="help-panel" v-show="screen.helpVisible">Use the buttons to inspect each screen mode.</aside>
 
     <p v-if="screen.mode === 'loading'">Загрузка...</p>
@@ -60,6 +65,11 @@ button {
   background: #2563eb;
   color: white;
   font-weight: 700;
+}
+
+.help-toggle {
+  justify-self: start;
+  background: #0f172a;
 }
 
 .help-panel {
