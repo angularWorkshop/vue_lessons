@@ -9,9 +9,9 @@ const form = reactive({
   },
 });
 
-function submitForm() {
-  // TODO
-}
+// TODO: the summary under the fields should follow the inputs and the checkbox.
+// Before saving, check the fields and the agreement and explain to the user what is missing.
+function submitForm() {}
 </script>
 
 <template>
@@ -29,12 +29,12 @@ function submitForm() {
       <input type="checkbox" />
       Agreement accepted
     </label>
-    <p>���: {{ form.fields.name }}</p>
+    <p>Имя: {{ form.fields.name }}</p>
     <p>Email: {{ form.fields.email }}</p>
-    <p>��������: {{ form.agreementAccepted ? '��' : '���' }}</p>
-    <p>������: {{ form.submitStatus }}</p>
+    <p>Согласие: {{ form.agreementAccepted ? 'Да' : 'Нет' }}</p>
+    <p>Статус: {{ form.submitStatus }}</p>
     <p>{{ form.resultMessage }}</p>
-    <button type="submit">���������</button>
+    <button type="submit">Отправить</button>
   </form>
 </template>
 
