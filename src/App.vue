@@ -1,48 +1,51 @@
 <script setup>
-import { reactive } from 'vue';
-import { MockIntersectionObserver } from './observer.js';
+import { ref } from 'vue';
 
-const cards = reactive([
+const cards = [
   { id: 'card-1', title: 'Intro' },
-  { id: 'card-2', title: 'Router' },
-]);
+  { id: 'card-2', title: 'Components' },
+  { id: 'card-3', title: 'Router' },
+  { id: 'card-4', title: 'Pinia' },
+];
 
-const screen = reactive({
-  activeId: null,
-});
+const activeId = ref(null);
+
+function markActive(id) {
+  activeId.value = id;
+}
 
 const vViewport = {
   mounted(el, binding) {
-    const observer = new MockIntersectionObserver(entries => {
-      const [entry] = entries;
-      if (entry.isIntersecting) {
-        screen.activeId = binding.value;
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) binding.value();
       }
     });
     observer.observe(el);
-    el.__observer = observer;
+    el._viewportObserver = observer;
   },
   unmounted(el) {
-    el.__observer?.disconnect();
+    el._viewportObserver?.disconnect();
+    delete el._viewportObserver;
   },
 };
 </script>
 
 <template>
 <main class="screen">
-  <section class="panel stack">
+  <header class="panel status">
     <h1>Viewport Directive</h1>
-    <p>Active: {{ screen.activeId || 'none' }}</p>
-    <article
-      v-for="card in cards"
-      :key="card.id"
-      v-viewport="card.id"
-      :data-id="card.id"
-      :class="['panel', { active: screen.activeId === card.id }]"
-    >
-      {{ card.title }}
-    </article>
-  </section>
+    <p>Active: {{ activeId || 'none' }}</p>
+  </header>
+  <article
+    v-for="card in cards"
+    :key="card.id"
+    v-viewport="() => markActive(card.id)"
+    :data-id="card.id"
+    :class="['panel', 'card', { active: activeId === card.id }]"
+  >
+    {{ card.title }}
+  </article>
 </main>
 </template>
 
@@ -113,6 +116,24 @@ ul {
   padding-left: 20px;
 }
 
+.status {
+  position: sticky;
+  top: 16px;
+  z-index: 1;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.status h1,
+.status p {
+  margin: 0;
+}
+
+.card {
+  min-height: 90vh;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+}
 
 .active {
   outline: 3px solid #2563eb;
