@@ -1,14 +1,34 @@
 <script setup>
-import { createPinia, setActivePinia } from 'pinia';
-setActivePinia(createPinia());
-
+import { ref } from 'vue';
+import UserBadge from './components/UserBadge.vue';
 import { useAuthStore } from './stores/auth-store.js';
+
 const auth = useAuthStore();
-function login() { auth.loginAs('Nina'); }
+const name = ref('');
+
+function login() {
+  auth.loginAs(name.value);
+  name.value = '';
+}
 </script>
 
 <template>
-<main class="screen"><section class="panel stack"><h1>Auth Store</h1><button type="button" @click="login">Login</button><p>{{ auth.isLoggedIn ? auth.profile.name : 'Guest' }}</p></section></main>
+<main class="screen">
+  <section class="panel stack">
+    <header class="row">
+      <h1>Auth Store</h1>
+      <UserBadge />
+    </header>
+    <p class="greeting">{{ auth.displayName }}</p>
+    <div v-if="auth.isLoggedIn" class="row">
+      <button type="button" class="logout" @click="auth.logout()">Logout</button>
+    </div>
+    <form v-else class="row" @submit.prevent="login">
+      <input v-model="name" placeholder="Your name" />
+      <button type="submit" class="login">Login</button>
+    </form>
+  </section>
+</main>
 </template>
 
 <style scoped>
