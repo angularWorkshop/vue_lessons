@@ -33,6 +33,11 @@ function toggleContent() {
         <h2>{{ modal.title }}</h2>
         <p>{{ modal.description }}</p>
       </article>
+      <p class="modal-empty" v-else>Nothing to review</p>
+      <label class="modal-note">
+        Reviewer note
+        <textarea rows="3"></textarea>
+      </label>
     </section>
   </section>
 </template>
@@ -67,6 +72,19 @@ button {
   padding: 16px;
   border-radius: 16px;
   background: rgba(124, 58, 237, 0.12);
+}
+
+.modal-note {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.modal-empty {
+  margin: 0;
+  padding: 16px;
+  border: 1px dashed #7c3aed;
+  border-radius: 12px;
 }
 
 .modal-card {
