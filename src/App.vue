@@ -30,11 +30,11 @@ function applySelection() {
   <section class="dropdown-shell" @click="closeDropdown">
     <h1>{{ dropdown.title }}</h1>
     <form @submit.prevent="applySelection">
-      <input v-model="dropdown.query" @keyup.enter="openDropdown" />
+      <input placeholder="Команда" @keyup.enter="openDropdown" @keyup.esc="closeDropdown" />
       <div v-if="dropdown.isOpen" class="dropdown">
-        <p>������: {{ dropdown.status }}</p>
-        <p>�����: {{ dropdown.selectedLabel }}</p>
-        <button type="button" @click.stop="selectCurrent">�������</button>
+        <p>Статус: {{ dropdown.status }}</p>
+        <p>Выбор: {{ dropdown.selectedLabel }}</p>
+        <button type="button" @click.stop="selectCurrent">Выбрать</button>
       </div>
     </form>
   </section>
