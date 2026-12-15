@@ -18,6 +18,16 @@ const profileForm = reactive({
     submitLabel: profileFormSeed.submitLabel,
   },
 });
+
+function toggleAgreement() {
+  profileForm.agreement.accepted = !profileForm.agreement.accepted;
+}
+
+function submit() {
+  if (profileForm.agreement.accepted) {
+    profileForm.meta.status = 'submitted';
+  }
+}
 </script>
 
 <template>
@@ -28,7 +38,8 @@ const profileForm = reactive({
     <p>Трек: {{ profileForm.fields.track }}</p>
     <p>Статус: {{ profileForm.meta.status }}</p>
     <p>Согласие: {{ profileForm.agreement.accepted ? 'подтверждено' : 'не подтверждено' }}</p>
-    <button type="button">{{ profileForm.ui.submitLabel }}</button>
+    <button type="button" class="secondary" @click="toggleAgreement">Сменить согласие</button>
+    <button type="button" @click="submit">{{ profileForm.ui.submitLabel }}</button>
   </section>
 </template>
 
@@ -73,5 +84,11 @@ button {
   background: #2563eb;
   color: #fff;
   font-weight: 700;
+}
+
+.secondary {
+  background: #ffffff;
+  color: #2563eb;
+  border: 1px solid #2563eb;
 }
 </style>
