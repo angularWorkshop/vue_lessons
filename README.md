@@ -1,24 +1,12 @@
-# Composables на практике: вынести поиск и пагинацию списка в useCatalogSearch
-
-## Goal
-
-РЎРѕР±СЂР°С‚СЊ composable, РєРѕС‚РѕСЂС‹Р№ РґРµСЂР¶РёС‚ query, С‚РµРєСѓС‰СѓСЋ СЃС‚СЂР°РЅРёС†Сѓ Рё РїСЂРѕРёР·РІРѕРґРЅС‹Рµ РґР°РЅРЅС‹Рµ СЃРїРёСЃРєР°.
-
-## What you are training
-
-- extract repeated list logic
-- connect input state to computed data
-- keep pagination readable
+# Catalog Search Composable
 
 ## Task
 
-1. СЂРµР°Р»РёР·СѓР№ С„РёР»СЊС‚СЂР°С†РёСЋ РїРѕ query РІРЅСѓС‚СЂРё composable
-2. РґРѕР±Р°РІСЊ РїРѕСЃС‚СЂР°РЅРёС‡РЅС‹Р№ РІС‹РІРѕРґ РїРѕ 2 СЌР»РµРјРµРЅС‚Р° Рё РєРѕСЂСЂРµРєС‚РЅС‹Р№ pageCount
-3. СЃР±СЂР°СЃС‹РІР°Р№ page Рє РїРµСЂРІРѕР№ СЃС‚СЂР°РЅРёС†Рµ РїСЂРё РЅРѕРІРѕРј РїРѕРёСЃРєРµ
+`src/App.vue` gets everything for the search screen from `useCatalogSearch(catalogItems)` in `src/useCatalogSearch.js`: `query`, `page`, `pageCount`, `visibleItems`, `setQuery`, `nextPage`, `previousPage`. The composable exists, but filtering and paging are stubs: the list never changes and there is always one page.
 
-## Run locally
+1. Filter `items` by title, ignoring case and spaces around the query. `query` keeps the text as typed.
+2. Show two items per page. `pageCount` is at least `1`, even when nothing matches.
+3. `setQuery` returns to page 1. `nextPage` stops on the last page, `previousPage` on the first.
+4. Every call of `useCatalogSearch` has its own state.
 
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: the preview updates and the tests rerun every time you save a file.

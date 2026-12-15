@@ -1,32 +1,82 @@
-import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import { dirname, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-
-const currentDir = dirname(fileURLToPath(import.meta.url));
-const appPath = resolve(currentDir, '../../src/App.vue');
-
 import { mount } from '@vue/test-utils';
 import App from '../../src/App.vue';
+import { catalogItems } from '../../src/catalog-items.js';
+import { useCatalogSearch } from '../../src/useCatalogSearch.js';
+
+const titles = search => search.visibleItems.value.map(item => item.title);
 
 describe('catalog search composable', () => {
-  it('uses the dedicated composable inside the screen', () => {
-    const source = readFileSync(appPath, 'utf8');
-    expect(source).toContain('useCatalogSearch');
+  it('starts on page 1 of 3 with two items', () => {
+    const search = useCatalogSearch(catalogItems);
+    expect(search.page.value).toBe(1);
+    expect(search.pageCount.value).toBe(3);
+    expect(titles(search)).toEqual(['Vue Intro', 'Router Lab']);
   });
 
-  it('renders only the first page initially', () => {
+  it('moves forward page by page and stops on the last page', () => {
+    const search = useCatalogSearch(catalogItems);
+    search.nextPage();
+    expect(titles(search)).toEqual(['Pinia Board', 'Testing Clinic']);
+    search.nextPage();
+    expect(titles(search)).toEqual(['SSR Safety']);
+    search.nextPage();
+    expect(search.page.value).toBe(3);
+  });
+
+  it('does not go before the first page', () => {
+    const search = useCatalogSearch(catalogItems);
+    search.previousPage();
+    expect(search.page.value).toBe(1);
+    search.nextPage();
+    search.previousPage();
+    expect(titles(search)).toEqual(['Vue Intro', 'Router Lab']);
+  });
+
+  it('filters by title ignoring case and surrounding spaces', () => {
+    const search = useCatalogSearch(catalogItems);
+    search.setQuery('  PINIA ');
+    expect(search.query.value).toBe('  PINIA ');
+    expect(titles(search)).toEqual(['Pinia Board']);
+    expect(search.pageCount.value).toBe(1);
+  });
+
+  it('returns to page 1 when the query changes', () => {
+    const search = useCatalogSearch(catalogItems);
+    search.nextPage();
+    search.nextPage();
+    search.setQuery('i');
+    expect(search.page.value).toBe(1);
+    expect(search.pageCount.value).toBe(2);
+    expect(titles(search)).toEqual(['Vue Intro', 'Pinia Board']);
+  });
+
+  it('keeps one empty page when nothing matches', () => {
+    const search = useCatalogSearch(catalogItems);
+    search.setQuery('nuxt');
+    expect(titles(search)).toEqual([]);
+    expect(search.pageCount.value).toBe(1);
+  });
+
+  it('gives every call its own state', () => {
+    const first = useCatalogSearch(catalogItems);
+    const second = useCatalogSearch(catalogItems);
+    first.setQuery('router');
+    first.nextPage();
+    second.nextPage();
+    expect(titles(first)).toEqual(['Router Lab']);
+    expect(second.page.value).toBe(2);
+    expect(titles(second)).toEqual(['Pinia Board', 'Testing Clinic']);
+  });
+
+  it('drives the screen: page label, list and buttons', async () => {
     const wrapper = mount(App);
     expect(wrapper.text()).toContain('Page 1 / 3');
-    expect(wrapper.text()).toContain('Vue Intro');
-    expect(wrapper.text()).not.toContain('Pinia Board');
-  });
-
-  it('filters results and resets pagination when query changes', async () => {
-    const wrapper = mount(App);
+    await wrapper.findAll('button')[1].trigger('click');
+    expect(wrapper.text()).toContain('Page 2 / 3');
+    expect(wrapper.findAll('li').map(li => li.text())).toEqual(['Pinia Board', 'Testing Clinic']);
     await wrapper.get('input').setValue('pinia');
     expect(wrapper.text()).toContain('Page 1 / 1');
-    expect(wrapper.text()).toContain('Pinia Board');
-    expect(wrapper.text()).not.toContain('Vue Intro');
+    expect(wrapper.findAll('li').map(li => li.text())).toEqual(['Pinia Board']);
   });
 });

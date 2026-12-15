@@ -5,6 +5,7 @@ export function useCatalogSearch(items) {
   const page = ref(1);
   const pageSize = 2;
 
+  // TODO: filter items by the query and cut the result into pages of pageSize.
   const filteredItems = computed(() => items);
   const pageCount = computed(() => 1);
   const visibleItems = computed(() => filteredItems.value);
