@@ -15,7 +15,7 @@ describe('App.vue', () => {
 
     expect(wrapper.find('.dropdown').exists()).toBe(true);
     expect(wrapper.text()).toContain('Статус: open');
-    expect(wrapper.text()).toContain('Выбор: Ничего не выбрано');
+    expect(wrapper.text()).toContain('Выбор: ничего не выбрано');
   });
 
   it('stays closed on other keys', async () => {
