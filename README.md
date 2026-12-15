@@ -1,24 +1,15 @@
-# Typed modal: описать props, emits и результат подтверждения без any
+# Typed modal: props, emits and the confirm result without any
 
-## Goal
-
-Усилить Vue-контракт через TypeScript: не спрятать смысл под типами, а сделать входы и выходы компонента честными.
-
-## What you are training
-
-- script setup lang="ts"
-- typed props/emits or generic helpers
-- no any in the public contract
+`src/ConfirmModal.vue` asks to confirm an action: a title, an optional reason, `Confirm` and `Cancel`. `src/App.vue` shows what the modal answered. `src/types.ts` describes the result.
 
 ## Task
 
-1. добавь TypeScript там, где это усиливает контракт
-2. опиши входные данные и результат явно
-3. не используй any в публичной части решения
+In `src/ConfirmModal.vue`:
 
-## Run locally
+1. Props through `defineProps<...>()`: `title: string`, optional `confirmLabel` (default `Confirm`) and `requireReason` (default `false`).
+2. Events through `defineEmits<...>()`: `confirm` with a `ConfirmResult`, `cancel` without a payload.
+3. `confirm` sends `{ accepted: true, reason }` with the reason trimmed; with `requireReason` the button stays disabled until a reason is typed.
 
-```bash
-npm install
-npm run test
-```
+The type checks live in `tests/types/`: every `// @ts-expect-error` there marks a mistake that must not compile.
+
+Everything runs in StackBlitz: the preview updates and the checks (types and tests) rerun every time you save a file.
