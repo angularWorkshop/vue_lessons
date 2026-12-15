@@ -17,8 +17,8 @@ const emit = defineEmits(['save', 'close']);
       <input type="number" v-model="props.product.price" />
     </label>
     <div class="actions">
-      <button type="button" @click="emit('close')">Close</button>
       <button type="button">Save</button>
+      <button type="button" @click="emit('close')">Close</button>
     </div>
   </section>
 </template>
