@@ -1,24 +1,11 @@
-# Theme Panel Bindings
-
-## Goal
-
-Connect panel classes, styles, and labels to one theme state model.
-
-## What you are training
-
-- bind visual mode through a class
-- bind inline styles from state
-- keep texts and colors in one model
+# Topic 2.2 - Theme Panel Bindings
 
 ## Task
 
-1. Make the theme panel reactive.
-2. Bind the mode class.
-3. Bind the panel and button styles from state.
+The theme panel in `src/App.vue` keeps its theme in the reactive `themePanel`. The buttons `Светлая` and `Тёмная` already switch the mode and the colors, but the panel keeps its look.
 
-## Run locally
+1. Keep the class `theme-panel` on `<section>` and add the mode class `theme-panel--<mode>` built from `themePanel.mode`.
+2. Bind the inline styles of `<section>`: background from `surfaceColor`, text color from `textColor`, border color from `accentColor`.
+3. Paint the `.eyebrow` text and the `.cta` button background with `accentColor`.
 
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: the preview updates and the tests rerun every time you save a file.

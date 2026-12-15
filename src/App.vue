@@ -5,6 +5,20 @@ import { themePanelSeed } from './theme-panel-seed.js';
 const themePanel = reactive({
   ...themePanelSeed,
 });
+
+function applyLight() {
+  themePanel.mode = 'light';
+  themePanel.accentColor = '#42b883';
+  themePanel.surfaceColor = '#ecfdf5';
+  themePanel.textColor = '#123524';
+}
+
+function applyDark() {
+  themePanel.mode = 'dark';
+  themePanel.accentColor = '#6dd9ab';
+  themePanel.surfaceColor = '#0f1714';
+  themePanel.textColor = '#f3fff9';
+}
 </script>
 
 <template>
@@ -20,7 +34,11 @@ const themePanel = reactive({
     <p class="eyebrow" :style="{ color: themePanel.accentColor }">{{ themePanel.mode }} mode</p>
     <h1>{{ themePanel.title }}</h1>
     <p>{{ themePanel.hint }}</p>
-    <button type="button" :style="{ backgroundColor: themePanel.accentColor }">{{ themePanel.ctaLabel }}</button>
+    <div class="modes">
+      <button type="button" @click="applyLight">Светлая</button>
+      <button type="button" @click="applyDark">Тёмная</button>
+    </div>
+    <button type="button" class="cta" :style="{ backgroundColor: themePanel.accentColor }">{{ themePanel.ctaLabel }}</button>
   </section>
 </template>
 
@@ -68,5 +86,21 @@ button {
   color: #fff;
   font-size: 16px;
   font-weight: 700;
+}
+
+.theme-panel--dark {
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+.modes {
+  display: flex;
+  gap: 8px;
+}
+
+.modes button {
+  padding: 8px 14px;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
 }
 </style>
