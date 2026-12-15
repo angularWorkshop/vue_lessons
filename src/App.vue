@@ -1,8 +1,30 @@
 <script setup lang="ts">
-import { createRemoteResource } from './remote-resource';
-const resource = createRemoteResource({ title: 'Profile' });
+import { computed, onMounted, ref } from 'vue';
+import { fetchProfile } from './api';
+import type { Profile } from './api';
+import ProfileView from './ProfileView.vue';
+import { dataOr, load, loading } from './remote-resource';
+import type { RemoteResource } from './remote-resource';
+
+const guest: Profile = { name: 'Guest', email: '' };
+const profile = ref<RemoteResource<Profile>>(loading());
+const greeting = computed(() => `Hello, ${dataOr(profile.value, guest).name}`);
+
+async function refresh() {
+  profile.value = loading();
+  profile.value = await load(fetchProfile);
+}
+
+onMounted(refresh);
 </script>
-<template><main class="screen"><p>{{ resource.status }}</p><p>{{ resource.data.title }}</p></main></template>
+
+<template>
+  <main class="screen">
+    <h1 class="greeting">{{ greeting }}</h1>
+    <ProfileView :resource="profile" @retry="refresh" />
+  </main>
+</template>
+
 <style scoped>:global(body) {
   margin: 0;
 }

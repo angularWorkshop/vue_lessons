@@ -1,24 +1,13 @@
-# Typed remote resource: описать единый контракт loading, success и error
+# Typed remote resource: one type for loading, success and error
 
-## Goal
-
-Усилить Vue-контракт через TypeScript: не спрятать смысл под типами, а сделать входы и выходы компонента честными.
-
-## What you are training
-
-- script setup lang="ts"
-- typed props/emits or generic helpers
-- no any in the public contract
+`src/App.vue` loads a profile from `src/api.ts`, keeps it as a `RemoteResource<Profile>` and passes it to `src/ProfileView.vue`.
 
 ## Task
 
-1. добавь TypeScript там, где это усиливает контракт
-2. опиши входные данные и результат явно
-3. не используй any в публичной части решения
+1. In `src/remote-resource.ts` describe `RemoteResource<T>` as one of three objects: `{ status: 'loading' }`, `{ status: 'success', data: T }`, `{ status: 'error', error: string }`. Type `loading()`, `success(data)`, `failure(message)`, `load(loader)` and `dataOr(resource, fallback)` with it. No `any`.
+2. `load()` never rejects: a failed loader becomes the error state with the error message. `dataOr()` returns data only for success.
+3. In `src/ProfileView.vue` type the `resource` prop and the `retry` event and show one block per state: `.loading`, `.error` with `.retry`, `.profile`.
 
-## Run locally
+The type checks live in `tests/types/`: every `// @ts-expect-error` there marks a mistake that must not compile.
 
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: the preview updates and the checks (types and tests) rerun every time you save a file.
