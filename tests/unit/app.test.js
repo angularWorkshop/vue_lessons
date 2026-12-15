@@ -16,7 +16,7 @@ describe('registration form v-model', () => {
     expect(nameInput(wrapper).element.value).toBe('Аня');
     expect(emailInput(wrapper).element.value).toBe('anya@edutec.dev');
     expect(agreementBox(wrapper).element.checked).toBe(false);
-    expect(wrapper.text()).toContain('Согласие: Нет');
+    expect(wrapper.text()).toContain('Согласие: нет');
     expect(wrapper.text()).toContain('Статус: idle');
     expect(wrapper.text()).toContain('Форма ещё не отправлена');
   });
@@ -45,10 +45,10 @@ describe('registration form v-model', () => {
     const wrapper = mount(App);
 
     await agreementBox(wrapper).setValue(true);
-    expect(wrapper.text()).toContain('Согласие: Да');
+    expect(wrapper.text()).toContain('Согласие: да');
 
     await agreementBox(wrapper).setValue(false);
-    expect(wrapper.text()).toContain('Согласие: Нет');
+    expect(wrapper.text()).toContain('Согласие: нет');
   });
 
   it('updates the inputs when the form state changes in code', async () => {
