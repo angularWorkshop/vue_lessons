@@ -1,10 +1,50 @@
 <script setup>
-import { useRoute } from 'vue-router';
+import { computed, ref, watch } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
+import { findOperation, renameOperation } from './operations.js';
+
 const route = useRoute();
+const router = useRouter();
+
+const operation = computed(() => findOperation(route.params.id));
+const draft = ref('');
+
+watch(
+  operation,
+  (current) => {
+    draft.value = current ? current.title : '';
+  },
+  { immediate: true },
+);
+
+const canSave = computed(() => draft.value.trim() !== '');
+
+function save() {
+  if (!canSave.value) {
+    return;
+  }
+  renameOperation(operation.value.id, draft.value.trim());
+  router.push('/');
+}
+
+function cancel() {
+  router.push('/');
+}
 </script>
 
 <template>
-<section class="stack"><h2>Editor {{ route.params.id }}</h2><input value="Draft title" /></section>
+<section v-if="operation" class="stack">
+  <h2>Editor {{ operation.id }}</h2>
+  <input v-model="draft" aria-label="Title" />
+  <div class="row">
+    <button type="button" class="save" :disabled="!canSave" @click="save">Save</button>
+    <button type="button" class="cancel" @click="cancel">Cancel</button>
+  </div>
+</section>
+<section v-else class="stack">
+  <p>Operation not found</p>
+  <RouterLink to="/">Back to queue</RouterLink>
+</section>
 </template>
 
 <style scoped>

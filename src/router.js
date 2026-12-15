@@ -10,9 +10,10 @@ export const router = createRouter({
       path: '/',
       component: WorkspaceLayout,
       children: [
-        { path: '', component: QueueView },
-        { path: 'editor/:id', component: EditorView },
+        { path: '', name: 'queue', component: QueueView },
+        { path: 'editor/:id', name: 'editor', component: EditorView },
       ],
     },
+    { path: '/:pathMatch(.*)*', redirect: '/' },
   ],
 });

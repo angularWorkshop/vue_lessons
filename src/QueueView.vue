@@ -1,11 +1,57 @@
 <script setup>
-import { useRouter } from 'vue-router';
+import { computed } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
+import { operations } from './operations.js';
+
+const route = useRoute();
 const router = useRouter();
-function openEditor() { router.push('/editor/op-1'); }
+
+const filters = [
+  { label: 'All', status: '' },
+  { label: 'Open', status: 'open' },
+  { label: 'Done', status: 'done' },
+];
+
+const activeStatus = computed(() => route.query.status ?? '');
+
+const visibleOperations = computed(() => {
+  if (!activeStatus.value) {
+    return operations;
+  }
+  return operations.filter((operation) => operation.status === activeStatus.value);
+});
+
+function filterTarget(status) {
+  return status ? { path: '/', query: { status } } : { path: '/' };
+}
+
+function openEditor(id) {
+  router.push(`/editor/${id}`);
+}
 </script>
 
 <template>
-<section class="stack"><p>Queue item: op-1</p><button type="button" @click="openEditor">Open editor</button></section>
+<section class="stack">
+  <nav class="row">
+    <RouterLink
+      v-for="filter in filters"
+      :key="filter.label"
+      :to="filterTarget(filter.status)"
+      class="filter"
+      :class="{ active: activeStatus === filter.status }"
+    >
+      {{ filter.label }}
+    </RouterLink>
+  </nav>
+  <p class="count">Shown: {{ visibleOperations.length }}</p>
+  <ul>
+    <li v-for="operation in visibleOperations" :key="operation.id" class="queue-item row">
+      <span class="title">{{ operation.title }}</span>
+      <span class="status">{{ operation.status }}</span>
+      <button type="button" @click="openEditor(operation.id)">Open editor</button>
+    </li>
+  </ul>
+</section>
 </template>
 
 <style scoped>

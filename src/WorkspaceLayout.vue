@@ -1,9 +1,13 @@
 <script setup>
-
 </script>
 
 <template>
-<section class="screen"><article class="panel stack"><h1>Operations Workspace</h1><RouterView /></article></section>
+<section class="screen">
+  <article class="panel stack">
+    <h1>Operations Workspace</h1>
+    <RouterView />
+  </article>
+</section>
 </template>
 
 <style scoped>
