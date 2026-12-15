@@ -1,24 +1,12 @@
-# Контекст группы полей: собрать form group через provide/inject
-
-## Goal
-
-РЎРѕР±СЂР°С‚СЊ form group, РіРґРµ РІРµСЂС…РЅРёР№ РєРѕРЅС‚РµР№РЅРµСЂ РїСЂРѕРІР°Р№РґРёС‚ РѕР±С‰РµРµ СЃРѕСЃС‚РѕСЏРЅРёРµ, Р° РІР»РѕР¶РµРЅРЅС‹Р№ Р±Р»РѕРє С‡РµСЃС‚РЅРѕ РµРіРѕ С‡РёС‚Р°РµС‚.
-
-## What you are training
-
-- provide/inject as a vertical dependency
-- keep form state in one reactive object
-- render a preview from a nested child
+# Form Group with provide/inject
 
 ## Task
 
-1. СЃРѕР·РґР°Р№ РѕРґРёРЅ reactive state РґР»СЏ name Рё email
-2. РїСЂРѕРІР°Р№РґСЊ СЌС‚РѕС‚ state РІ РґРѕС‡РµСЂРЅРёР№ preview-Р±Р»РѕРє
-3. СЃРґРµР»Р°Р№ С‚Р°Рє, С‡С‚РѕР±С‹ preview РѕР±РЅРѕРІР»СЏР»СЃСЏ РїСЂРё РІРІРѕРґРµ Р±РµР· Р»РёС€РЅРёС… props
+`src/App.vue` renders `FormGroup` (`src/components/FormGroup.vue`). The group keeps the form `values` (`name`, `email`), an `update(field, value)` function and a `Reset` button, and renders two `FormField` components and a `FormPreview`. The children are not connected to the group: typing does nothing and the preview never changes.
 
-## Run locally
+1. `FormGroup` provides `{ values, update }` under the `'form-group'` key.
+2. `FormField` (props `field`, `label`) injects the group, shows `values[field]` in its input and calls `update(field, text)` on input.
+3. `FormPreview` injects the group and shows `Preview: <name or Guest> / <email or missing@example.com>`. Outside any group it uses empty values as the default, without warnings.
+4. Two groups on one page do not share values.
 
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: the preview updates and the tests rerun every time you save a file.

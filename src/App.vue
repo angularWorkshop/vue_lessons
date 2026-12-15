@@ -1,34 +1,15 @@
 <script setup>
-import { defineComponent, inject, reactive } from 'vue';
-
-const form = reactive({
-  name: '',
-  email: '',
-});
-
-const FormPreview = defineComponent({
-  name: 'FormPreview',
-  setup() {
-    const group = inject('form-group', { name: 'Guest', email: 'missing@example.com' });
-    return { group };
-  },
-  template: '<aside class="panel">Preview: {{ group.name }} / {{ group.email }}</aside>',
-});
+import FormGroup from './components/FormGroup.vue';
 </script>
 
 <template>
 <main class="screen">
-  <section class="panel stack">
-    <h1>Form Group</h1>
-    <input v-model="form.name" placeholder="Name" />
-    <input v-model="form.email" placeholder="Email" />
-    <FormPreview />
-  </section>
+  <FormGroup />
 </main>
 </template>
 
-<style scoped>
-:global(body) {
+<style>
+body {
   margin: 0;
 }
 
