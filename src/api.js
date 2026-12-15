@@ -1,15 +1,25 @@
-const resolvers = [];
+let pending = [];
 
 export function createDeferredSearch(query) {
-  let resolve;
-  const promise = new Promise(done => {
-    resolve = done;
+  return new Promise((resolve, reject) => {
+    pending.push({ query, resolve, reject });
   });
-  resolvers.push({ query, resolve });
-  return promise;
+}
+
+function take(query) {
+  const index = pending.findIndex((entry) => entry.query === query);
+  if (index === -1) return null;
+  return pending.splice(index, 1)[0];
 }
 
 export function resolveSearch(query, items) {
-  const target = resolvers.find(entry => entry.query === query);
-  target?.resolve(items);
+  take(query)?.resolve(items);
+}
+
+export function rejectSearch(query, message) {
+  take(query)?.reject(new Error(message));
+}
+
+export function resetSearches() {
+  pending = [];
 }

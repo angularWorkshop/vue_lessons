@@ -4,21 +4,39 @@ import { createDeferredSearch } from './api.js';
 
 const query = ref('');
 const results = ref([]);
+const isSearching = ref(false);
+const error = ref('');
 let requestId = 0;
 
 async function runSearch() {
   const current = ++requestId;
-  const nextResults = await createDeferredSearch(query.value);
-  if (current !== requestId) return;
-  results.value = nextResults;
+  isSearching.value = true;
+  error.value = '';
+  try {
+    const nextResults = await createDeferredSearch(query.value);
+    if (current !== requestId) return;
+    results.value = nextResults;
+  } catch (failure) {
+    if (current !== requestId) return;
+    results.value = [];
+    error.value = failure.message;
+  } finally {
+    if (current === requestId) {
+      isSearching.value = false;
+    }
+  }
 }
 </script>
 
 <template>
 <main class="screen">
   <section class="panel stack">
-    <input v-model="query" placeholder="Search" />
-    <button type="button" @click="runSearch">Run</button>
+    <div class="row">
+      <input v-model="query" placeholder="Search" />
+      <button type="button" @click="runSearch">Run</button>
+    </div>
+    <p v-if="isSearching">Searching...</p>
+    <p v-else-if="error">Error: {{ error }}</p>
     <ul>
       <li v-for="item in results" :key="item.id">{{ item.title }}</li>
     </ul>
