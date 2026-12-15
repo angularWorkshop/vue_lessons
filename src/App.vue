@@ -10,8 +10,20 @@ const form = reactive({
 });
 
 function submitForm() {
+  if (!form.fields.name || !form.fields.email) {
+    form.submitStatus = 'invalid';
+    form.resultMessage = 'Заполни имя и email';
+    return;
+  }
+
+  if (!form.agreementAccepted) {
+    form.submitStatus = 'invalid';
+    form.resultMessage = 'Нужно согласие с условиями';
+    return;
+  }
+
   form.submitStatus = 'submitted';
-  form.resultMessage = '����������� ���������';
+  form.resultMessage = 'Регистрация сохранена';
 }
 </script>
 
@@ -20,22 +32,22 @@ function submitForm() {
     <h1>Registration Flow</h1>
     <label>
       Name
-      <input v-model="form.fields.name" type="text" />
+      <input v-model.trim="form.fields.name" type="text" />
     </label>
     <label>
       Email
-      <input v-model="form.fields.email" type="email" />
+      <input v-model.trim="form.fields.email" type="email" />
     </label>
     <label>
       <input v-model="form.agreementAccepted" type="checkbox" />
       Agreement accepted
     </label>
-    <p>���: {{ form.fields.name }}</p>
+    <p>Имя: {{ form.fields.name }}</p>
     <p>Email: {{ form.fields.email }}</p>
-    <p>��������: {{ form.agreementAccepted ? '��' : '���' }}</p>
-    <p>������: {{ form.submitStatus }}</p>
+    <p>Согласие: {{ form.agreementAccepted ? 'Да' : 'Нет' }}</p>
+    <p>Статус: {{ form.submitStatus }}</p>
     <p>{{ form.resultMessage }}</p>
-    <button type="submit">���������</button>
+    <button type="submit">Отправить</button>
   </form>
 </template>
 

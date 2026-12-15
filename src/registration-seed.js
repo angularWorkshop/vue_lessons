@@ -1,9 +1,9 @@
 export const registrationSeed = {
   fields: {
-    name: '���',
+    name: 'Аня',
     email: 'anya@edutec.dev',
   },
   agreementAccepted: false,
   submitStatus: 'idle',
-  resultMessage: '����� ��� �� ����������',
+  resultMessage: 'Форма ещё не отправлена',
 };

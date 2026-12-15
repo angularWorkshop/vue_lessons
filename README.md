@@ -1,24 +1,11 @@
-# Registration Form v-model
-
-## Goal
-
-Build a basic form flow around v-model and one readable form state.
-
-## What you are training
-
-- bind text inputs with v-model
-- bind a checkbox to the form model
-- change submit status through state
+# Topic 4.3 - Registration Form v-model
 
 ## Task
 
-1. Connect v-model to the fields.
-2. Bind the agreement checkbox.
-3. Update the submit status and result message.
+The registration form in `src/App.vue` has a `form` state, three inputs and a summary under them, but the inputs are not connected to the state and `submitForm` is empty.
 
-## Run locally
+1. Bind the name and email inputs to `form.fields.name` and `form.fields.email` with `v-model`, trimming spaces around the value.
+2. Bind the agreement checkbox to `form.agreementAccepted`: the summary shows `Согласие: Да` or `Согласие: Нет`.
+3. On submit: if the name or email is empty, `Статус: invalid` and `Заполни имя и email`; if the agreement is not checked, `Статус: invalid` and `Нужно согласие с условиями`; otherwise `Статус: submitted` and `Регистрация сохранена`.
 
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: the preview updates and the tests rerun every time you save a file.
