@@ -1,5 +1,9 @@
 <script setup>
 const profileName = defineModel();
+
+function clearName() {
+  profileName.value = '';
+}
 </script>
 
 <template>
@@ -7,6 +11,7 @@ const profileName = defineModel();
     Profile name
     <input type="text" v-model="profileName" />
   </label>
+  <button type="button" class="clear" @click="clearName">Clear</button>
 </template>
 
 <style scoped>

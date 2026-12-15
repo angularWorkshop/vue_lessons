@@ -5,12 +5,17 @@ import ProfileNameField from './components/ProfileNameField.vue';
 const profile = reactive({
   name: 'Аня',
 });
+
+function resetName() {
+  profile.name = 'Аня';
+}
 </script>
 
 <template>
   <main class="workspace">
     <ProfileNameField v-model="profile.name" />
-    <p>Preview: {{ profile.name }}</p>
+    <p class="preview">Preview: {{ profile.name }}</p>
+    <button type="button" class="reset" @click="resetName">Reset</button>
   </main>
 </template>
 
