@@ -24,17 +24,20 @@ function selectCurrent() {
 function applySelection() {
   dropdown.status = 'submitted';
 }
+
+// TODO: the dropdown opens on any key, the form reloads the page on Enter,
+// Escape does nothing and «Выбрать» closes the list. Fix it in the template with event modifiers.
 </script>
 
 <template>
   <section class="dropdown-shell" @click="closeDropdown">
     <h1>{{ dropdown.title }}</h1>
     <form @submit="applySelection">
-      <input v-model="dropdown.query" @keyup="openDropdown" />
+      <input placeholder="Команда" @keyup="openDropdown" />
       <div v-if="dropdown.isOpen" class="dropdown">
-        <p>������: {{ dropdown.status }}</p>
-        <p>�����: {{ dropdown.selectedLabel }}</p>
-        <button type="button" @click="selectCurrent">�������</button>
+        <p>Статус: {{ dropdown.status }}</p>
+        <p>Выбор: {{ dropdown.selectedLabel }}</p>
+        <button type="button" @click="selectCurrent">Выбрать</button>
       </div>
     </form>
   </section>
