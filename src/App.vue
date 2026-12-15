@@ -1,10 +1,8 @@
 <script setup>
-import { onMounted } from 'vue';
+import { fetchLessons } from './api.js';
 import { useRemoteList } from './useRemoteList.js';
 
-const { state, load } = useRemoteList();
-
-onMounted(load);
+const { state } = useRemoteList(fetchLessons);
 </script>
 
 <template>

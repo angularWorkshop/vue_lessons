@@ -1,7 +1,8 @@
 import { reactive } from 'vue';
-import { fetchLessons } from './api.js';
 
-export function useRemoteList() {
+// TODO: the list is never requested and the screen can't tell loading, error and empty apart.
+// The composable should start the request when the component mounts and keep every state up to date.
+export function useRemoteList(loader) {
   const state = reactive({
     isLoading: false,
     error: null,
@@ -9,7 +10,7 @@ export function useRemoteList() {
   });
 
   async function load() {
-    state.items = await fetchLessons();
+    state.items = await loader();
   }
 
   return {
