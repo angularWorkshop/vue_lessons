@@ -1,8 +1,9 @@
 import { computed, ref } from 'vue';
 
-export function useDirectoryFilter(items) {
-  const query = ref('');
+const query = ref('');
 
+export function useDirectoryFilter(items) {
+  // TODO: show only the items whose title contains the query.
   const visibleItems = computed(() => items);
 
   function updateQuery(value) {
