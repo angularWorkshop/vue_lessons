@@ -1,10 +1,14 @@
 <script setup>
-import { useRoute } from 'vue-router';
-const route = useRoute();
+import { findOperation, renameOperation } from './operations.js';
+
+// TODO: take the operation from the address, edit a copy of its title
+// and only change the queue when the user saves.
 </script>
 
 <template>
-<section class="stack"><h2>Editor {{ route.params.id }}</h2><input value="Draft title" /></section>
+<section class="stack">
+  <h2>Editor</h2>
+</section>
 </template>
 
 <style scoped>

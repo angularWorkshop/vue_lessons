@@ -1,9 +1,15 @@
 <script setup>
+import { operations } from './operations.js';
 
+// TODO: show every operation from `operations` with a way to open it in the editor,
+// and let the user narrow the list down by status through the address.
 </script>
 
 <template>
-<section class="stack"><p>Queue item: op-1</p></section>
+<section class="stack">
+  <p class="count">Shown: 0</p>
+  <ul></ul>
+</section>
 </template>
 
 <style scoped>

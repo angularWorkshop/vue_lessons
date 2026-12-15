@@ -1,24 +1,11 @@
-# Operations Workspace SPA: собрать маршруты, список и редакторский flow в один экран
+# Operations workspace: routes, queue and editor
 
-## Goal
-
-Собрать маленький workspace с маршрутом списка и маршрутом редактирования внутри одного SPA-потока.
-
-## What you are training
-
-- compose one small router-driven workspace
-- keep list and editor connected
-- move through a realistic user flow
+A small operations workspace. `src/operations.js` holds the data, `src/WorkspaceLayout.vue` is the frame with `<RouterView />`. You build the routes, the queue and the editor.
 
 ## Task
 
-1. сделай список маршрутом по умолчанию
-2. добавь переход в editor-маршрут по id
-3. оставь layout и навигацию читаемыми
+1. `src/router.js`: the queue at `/` and the editor at `/editor/:id`, both inside the layout; any unknown address redirects to `/`.
+2. `src/QueueView.vue`: every operation as `li.queue-item` with its title, status and an `Open editor` button; filter links `All`, `Open`, `Done` set `?status=`; `Shown: N` counts the visible items.
+3. `src/EditorView.vue`: `Editor <id>`, an input with a copy of the title, `Save` (disabled for an empty title, saves the trimmed title and goes back to `/`) and `Cancel` (goes back without changes). An unknown id shows `Operation not found` and a link back.
 
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: the preview updates and the tests rerun every time you save a file.
