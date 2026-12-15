@@ -1,12 +1,9 @@
-import { createMemoryHistory, createRouter } from 'vue-router';
+import { createRouter, createWebHistory } from 'vue-router';
 import FiltersView from './FiltersView.vue';
 
 export const router = createRouter({
-  history: createMemoryHistory(),
+  history: createWebHistory(),
   routes: [
-    {
-      path: '/',
-      component: FiltersView,
-    },
+    { path: '/', component: FiltersView },
   ],
 });

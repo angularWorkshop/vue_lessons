@@ -1,24 +1,11 @@
-# Фильтры в URL: синхронизировать query со строкой поиска и уровнем
-
-## Goal
-
-Связать фильтры экрана с query-параметрами маршрута так, чтобы URL отражал реальное состояние интерфейса.
-
-## What you are training
-
-- sync local UI state with URL query
-- restore state from route on first render
-- treat URL as a user-facing contract
+# Filters in the URL
 
 ## Task
 
-1. инициализируй search и level из route.query
-2. обновляй query при изменении полей
-3. не теряй состояние после прямого захода по URL
+`src/FiltersView.vue` is a course catalog with a `.search` input and a `.level` select (`all`, `beginner`, `advanced`). The list (`.course` items, `.count` line `N of 5 courses`, `.empty` text `No courses found`) already filters by them, but the filters live only in the component: a reload or a shared link loses them.
 
-## Run locally
+1. Read the search from `q` and the level from `level` in the address query (`/?q=vue&level=advanced`). An unknown level counts as `all`.
+2. Write every change back to the query with `router.replace`, not `push`. An empty search and the `all` level stay out of the address.
+3. When the address changes while the screen is open, the fields and the list follow it.
 
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: the preview updates and the tests rerun every time you save a file.

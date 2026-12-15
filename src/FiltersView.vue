@@ -1,89 +1,39 @@
 <script setup>
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
+import { courses, levels } from './courses.js';
 
-const query = ref('');
+// TODO: the filters live only in this component: a reload or a shared link loses them.
+// Read the search and the level from the address (?q=…&level=…) and write every change back there.
+// An empty search and the "all" level stay out of the address.
+const search = ref('');
 const level = ref('all');
+
+const visible = computed(() => {
+  const text = search.value.trim().toLowerCase();
+  return courses.filter(course =>
+    course.title.toLowerCase().includes(text)
+    && (level.value === 'all' || course.level === level.value),
+  );
+});
 </script>
 
 <template>
-<section class="screen">
+<main class="screen">
   <article class="panel stack">
     <h1>Catalog Filters</h1>
-    <input v-model="query" placeholder="Search" />
-    <select v-model="level">
-      <option value="all">all</option>
-      <option value="beginner">beginner</option>
-      <option value="advanced">advanced</option>
-    </select>
-    <p>State: {{ query || 'empty' }} / {{ level }}</p>
+    <div class="row">
+      <input v-model="search" class="search" placeholder="Search" />
+      <select v-model="level" class="level">
+        <option v-for="item in levels" :key="item" :value="item">{{ item }}</option>
+      </select>
+    </div>
+    <p class="count">{{ visible.length }} of {{ courses.length }} courses</p>
+    <ul v-if="visible.length" class="stack courses">
+      <li v-for="course in visible" :key="course.id" class="course">
+        {{ course.title }} <small>({{ course.level }})</small>
+      </li>
+    </ul>
+    <p v-else class="empty">No courses found</p>
   </article>
-</section>
+</main>
 </template>
-
-<style scoped>
-:global(body) {
-  margin: 0;
-}
-
-.screen {
-  min-height: 100vh;
-  padding: 32px;
-  display: grid;
-  gap: 16px;
-  align-content: start;
-  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
-  color: #0f172a;
-  font-family: Arial, sans-serif;
-}
-
-.panel {
-  padding: 18px;
-  border-radius: 18px;
-  background: white;
-  border: 1px solid #dbeafe;
-}
-
-.stack {
-  display: grid;
-  gap: 12px;
-}
-
-.row {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  flex-wrap: wrap;
-}
-
-button,
-input,
-select {
-  font: inherit;
-}
-
-button {
-  border: 0;
-  border-radius: 12px;
-  padding: 10px 14px;
-  background: #2563eb;
-  color: white;
-  cursor: pointer;
-}
-
-button[disabled] {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-input,
-select {
-  padding: 10px 12px;
-  border-radius: 12px;
-  border: 1px solid #cbd5e1;
-}
-
-ul {
-  margin: 0;
-  padding-left: 20px;
-}
-</style>
