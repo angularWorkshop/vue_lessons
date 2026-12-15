@@ -1,5 +1,12 @@
+<script setup>
+defineEmits(['clear']);
+</script>
+
 <template>
-  <section class="empty-state">No products match the current search.</section>
+  <section class="empty-state">
+    <p>No products match the current search.</p>
+    <button type="button" class="clear-search" @click="$emit('clear')">Clear search</button>
+  </section>
 </template>
 
 <style scoped>

@@ -1,24 +1,12 @@
 # Interactive Catalog Workspace
 
-## Goal
-
-Assemble one real screen from familiar Vue blocks.
-
-## What you are training
-
-- compose a screen from child components
-- drive search through component v-model
-- switch from a product list to an empty state
-
 ## Task
 
-1. Keep the hero, search, and list blocks as child components.
-2. Connect the search child to the parent query.
-3. Render the empty state when no products match the search.
+`src/App.vue` keeps the catalog in the reactive `screen` and already filters `screen.products` by `screen.query` (case and surrounding spaces do not matter). `CatalogHero` is done. Finish the rest of the screen:
 
-## Run locally
+1. `SearchBox` works with `v-model`: `modelValue` in the input, `update:modelValue` on every input. `App.vue` connects it to `screen.query`.
+2. `ProductList` takes `products` and renders one `.card` per product: title in `h2`, level in `p`.
+3. `EmptyState` emits `clear` when `.clear-search` (`Clear search`) is clicked; the parent then empties the query.
+4. `App.vue` shows `EmptyState` when no product matches and `ProductList` with the filtered products otherwise, never both.
 
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: the preview updates and the tests rerun every time you save a file.

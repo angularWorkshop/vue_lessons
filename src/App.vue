@@ -10,14 +10,17 @@ const screen = reactive({
   ...capstoneCatalogSeed,
 });
 
-const visibleProducts = computed(() => screen.products.filter(product => product.title.toLowerCase().includes(screen.query.toLowerCase())));
+const visibleProducts = computed(() => {
+  const query = screen.query.trim().toLowerCase();
+  return screen.products.filter(product => product.title.toLowerCase().includes(query));
+});
 </script>
 
 <template>
   <main class="workspace">
     <CatalogHero :title="screen.title" :subtitle="screen.subtitle" />
     <SearchBox v-model="screen.query" />
-    <EmptyState v-if="visibleProducts.length === 0" />
+    <EmptyState v-if="visibleProducts.length === 0" @clear="screen.query = ''" />
     <ProductList v-else :products="visibleProducts" />
   </main>
 </template>
