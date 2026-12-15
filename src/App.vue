@@ -1,11 +1,12 @@
 <script setup>
-import { computed, ref } from 'vue'; const query = ref(''); const items = ['Vue Intro', 'Router Lab']; const visible = computed(() => items.filter(item => item.toLowerCase().includes(query.value.toLowerCase())));
+import CatalogView from './CatalogView.vue';
 </script>
 
 <template>
-<main class="screen"><input v-model="query" /><ul>
-      <li v-for="item in visible" :key="item">{{ item }}</li>
-    </ul></main>
+  <main class="screen">
+    <h1>Courses</h1>
+    <CatalogView />
+  </main>
 </template>
 
 <style scoped>

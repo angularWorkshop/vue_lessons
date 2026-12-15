@@ -1,24 +1,8 @@
-# Vitest для фильтра и пагинации: написать тесты на поведение компонента и composable
+# Vitest for filters and pagination
 
-## Goal
+`src/useCatalog.js` filters and pages a course list, `src/CatalogView.vue` shows it with a search field and Back / Next buttons. The code works. Your job is the tests.
 
-Научиться закреплять контракт компонента или flow через тест, а не только глазами в браузере.
+1. Write tests in `tests/unit/catalog.test.js`: at least 4, for the composable and for the component, all green on the real code.
+2. `tests/check/mutants.test.js` runs your tests against every broken copy in `tests/mutants/` (search that cares about letter case, page that is not reset after a new search, Back / Next that are never disabled). Each broken copy must make at least one of your tests fail. Do not edit `tests/check/` or `tests/mutants/`.
 
-## What you are training
-
-- Vitest + Vue Test Utils
-- public contract testing
-- reproduce bug or flow through tests
-
-## Task
-
-1. сделай тесты говорящими
-2. проверяй публичное поведение, а не внутренности без нужды
-3. оставь зелёный результат после исправления
-
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: the preview updates and the tests rerun every time you save a file.
