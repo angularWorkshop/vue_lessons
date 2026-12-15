@@ -1,24 +1,12 @@
-# Settings Form Controls
-
-## Goal
-
-Keep checkbox, radio, and select inside one readable settings model.
-
-## What you are training
-
-- bind checkbox, radio, and select with v-model
-- keep a shared settings state
-- render a summary from the form model
+# Topic 4.4 - Settings Form Controls
 
 ## Task
 
-1. Bind the checkbox.
-2. Bind the radio group.
-3. Bind the select and render the summary.
+The settings form in `src/App.vue` has a `settingsForm` state and a summary under the controls, but none of the controls is bound to the state.
 
-## Run locally
+1. Bind the first checkbox to `settingsForm.notificationsEnabled`: `Уведомления: Вкл` or `Уведомления: Выкл`.
+2. Bind the `email` and `push` checkboxes to the `settingsForm.channels` list: `Каналы: email, push`, or `Каналы: нет` when nothing is checked.
+3. Bind the `compact` / `comfortable` radio buttons to `settingsForm.layoutMode` and the select to `settingsForm.language`.
+4. Every control shows the value from `settingsForm` on load and after the state changes in code.
 
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: the preview updates and the tests rerun every time you save a file.
