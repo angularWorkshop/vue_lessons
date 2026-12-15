@@ -1,104 +1,52 @@
 <script setup>
-import { ref } from 'vue';
+import { computed } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
+import { courses, levels } from './courses.js';
 
 const route = useRoute();
 const router = useRouter();
 
-const query = ref(route.query.q ?? '');
-const level = ref(route.query.level ?? 'all');
+const search = computed(() => (typeof route.query.q === 'string' ? route.query.q : ''));
+const level = computed(() => (levels.includes(route.query.level) ? route.query.level : 'all'));
 
-async function applyQuery(nextQuery, nextLevel) {
-  query.value = nextQuery;
-  level.value = nextLevel;
-  await router.replace({
-    query: {
-      ...(nextQuery ? { q: nextQuery } : {}),
-      ...(nextLevel !== 'all' ? { level: nextLevel } : {}),
-    },
-  });
+function updateFilters(nextSearch, nextLevel) {
+  const query = {};
+  if (nextSearch !== '') query.q = nextSearch;
+  if (nextLevel !== 'all') query.level = nextLevel;
+  router.replace({ query });
 }
+
+const visible = computed(() => {
+  const text = search.value.trim().toLowerCase();
+  return courses.filter(course =>
+    course.title.toLowerCase().includes(text)
+    && (level.value === 'all' || course.level === level.value),
+  );
+});
 </script>
 
 <template>
-<section class="screen">
+<main class="screen">
   <article class="panel stack">
     <h1>Catalog Filters</h1>
-    <input :value="query" @input="applyQuery($event.target.value, level)" placeholder="Search" />
-    <select :value="level" @change="applyQuery(query, $event.target.value)">
-      <option value="all">all</option>
-      <option value="beginner">beginner</option>
-      <option value="advanced">advanced</option>
-    </select>
-    <p>State: {{ query || 'empty' }} / {{ level }}</p>
+    <div class="row">
+      <input
+        :value="search"
+        class="search"
+        placeholder="Search"
+        @input="updateFilters($event.target.value, level)"
+      />
+      <select :value="level" class="level" @change="updateFilters(search, $event.target.value)">
+        <option v-for="item in levels" :key="item" :value="item">{{ item }}</option>
+      </select>
+    </div>
+    <p class="count">{{ visible.length }} of {{ courses.length }} courses</p>
+    <ul v-if="visible.length" class="stack courses">
+      <li v-for="course in visible" :key="course.id" class="course">
+        {{ course.title }} <small>({{ course.level }})</small>
+      </li>
+    </ul>
+    <p v-else class="empty">No courses found</p>
   </article>
-</section>
+</main>
 </template>
-
-<style scoped>
-:global(body) {
-  margin: 0;
-}
-
-.screen {
-  min-height: 100vh;
-  padding: 32px;
-  display: grid;
-  gap: 16px;
-  align-content: start;
-  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
-  color: #0f172a;
-  font-family: Arial, sans-serif;
-}
-
-.panel {
-  padding: 18px;
-  border-radius: 18px;
-  background: white;
-  border: 1px solid #dbeafe;
-}
-
-.stack {
-  display: grid;
-  gap: 12px;
-}
-
-.row {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  flex-wrap: wrap;
-}
-
-button,
-input,
-select {
-  font: inherit;
-}
-
-button {
-  border: 0;
-  border-radius: 12px;
-  padding: 10px 14px;
-  background: #2563eb;
-  color: white;
-  cursor: pointer;
-}
-
-button[disabled] {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-input,
-select {
-  padding: 10px 12px;
-  border-radius: 12px;
-  border: 1px solid #cbd5e1;
-}
-
-ul {
-  margin: 0;
-  padding-left: 20px;
-}
-</style>
