@@ -1,8 +1,45 @@
 <script setup lang="ts">
+import { onMounted } from 'vue';
+import { fetchAuthors, fetchCourses } from './api';
 import { useCollection } from './useCollection';
-const state = useCollection([{ id: 'i1', title: 'Vue Intro' }]);
+
+const courses = useCollection(fetchCourses);
+const authors = useCollection(fetchAuthors);
+
+const { items: courseItems, status: courseStatus, count: courseCount } = courses;
+const { items: authorItems, status: authorStatus, error: authorError } = authors;
+
+onMounted(() => {
+  courses.load();
+  authors.load();
+});
 </script>
-<template><main class="screen"><p>{{ state.status }}</p><p>{{ state.items[0].title }}</p></main></template>
+
+<template>
+  <main class="screen">
+    <section class="panel stack courses">
+      <p class="course-status">Courses: {{ courseStatus }}</p>
+      <ul>
+        <li v-for="course in courseItems" :key="course.id" class="course row">
+          <span>{{ course.title }} ({{ course.lessons }} lessons)</span>
+          <button type="button" class="remove" @click="courses.remove(course.id)">Remove</button>
+        </li>
+      </ul>
+      <p class="course-count">Total: {{ courseCount }}</p>
+    </section>
+    <section class="panel stack authors">
+      <p class="author-status">Authors: {{ authorStatus }}</p>
+      <p v-if="authorError" class="author-error">
+        {{ authorError }}
+        <button type="button" class="retry" @click="authors.load()">Retry</button>
+      </p>
+      <ul>
+        <li v-for="author in authorItems" :key="author.id" class="author">{{ author.name }}</li>
+      </ul>
+    </section>
+  </main>
+</template>
+
 <style scoped>:global(body) {
   margin: 0;
 }
