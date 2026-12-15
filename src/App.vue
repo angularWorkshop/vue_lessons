@@ -1,9 +1,29 @@
 <script setup>
-import { ref } from 'vue'; const isOpen = ref(false);
+import { ref } from 'vue';
+import ReportPanel from './ReportPanel.vue';
+
+const isOpen = ref(false);
+
+function open() {
+  isOpen.value = true;
+}
 </script>
 
 <template>
-<main class="screen"><button type="button" @click="isOpen=true">Open</button><div v-if="isOpen" class="panel">Modal</div></main>
+  <main class="screen">
+    <section class="toolbar panel row">
+      <span>Quarterly numbers</span>
+      <button class="open" type="button" @click="open">Open report</button>
+
+      <!-- TODO: the modal is clipped by the toolbar, shows an empty panel while loading and nothing on error. -->
+      <div v-if="isOpen" class="modal-backdrop">
+        <div class="modal panel stack" role="dialog" aria-modal="true">
+          <ReportPanel report-id="q4" />
+          <button class="close" type="button" @click="isOpen = false">Close</button>
+        </div>
+      </div>
+    </section>
+  </main>
 </template>
 
 <style scoped>
@@ -54,6 +74,28 @@ button {
   background: #2563eb;
   color: white;
   cursor: pointer;
+}
+
+.toolbar {
+  justify-content: space-between;
+  overflow: hidden;
+  transform: translateZ(0);
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(15, 23, 42, 0.45);
+}
+
+.modal {
+  width: min(420px, 90vw);
+}
+
+.error {
+  color: #b91c1c;
 }
 
 button[disabled] {
