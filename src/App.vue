@@ -1,10 +1,8 @@
 <script setup>
-import { onMounted } from 'vue';
+import { fetchLessons } from './api.js';
 import { useRemoteList } from './useRemoteList.js';
 
-const { state, load } = useRemoteList();
-
-onMounted(load);
+const { state, load } = useRemoteList(fetchLessons);
 </script>
 
 <template>
@@ -12,9 +10,12 @@ onMounted(load);
   <section class="panel stack">
     <h1>Remote List</h1>
     <p v-if="state.isLoading">Loading...</p>
-    <p v-else-if="state.error">Error: {{ state.error }}</p>
+    <div v-else-if="state.error" class="row">
+      <p>Error: {{ state.error }}</p>
+      <button type="button" @click="load">Retry</button>
+    </div>
     <p v-else-if="state.items.length === 0">Nothing found</p>
-    <ul>
+    <ul v-else>
       <li v-for="item in state.items" :key="item.id">{{ item.title }}</li>
     </ul>
   </section>

@@ -1,24 +1,12 @@
-# useRemoteList как composable: вынести API и не потерять ясность состояний
+# Loading states in a composable
 
-## Goal
-
-Вынести удалённый список и его статусы в composable, не потеряв ясность loading/error/success.
-
-## What you are training
-
-- extract async list logic into a composable
-- return state and reload contract
-- keep page component thin
+`src/useRemoteList.js` exports `useRemoteList(loader)`. `src/App.vue` already uses it with `fetchLessons` from `src/api.js`, but the list is never requested and the screen shows no states.
 
 ## Task
 
-1. создай useRemoteList с state и load
-2. верни loading/error/items как единый контракт
-3. используй composable из экрана
+1. `useRemoteList(loader)` returns `{ state, load }`; `state` has `isLoading`, `error` and `items`.
+2. The request starts when the component mounts; `isLoading` is `true` from the start until the loader settles.
+3. On failure `state.error` holds the error message and `state.items` is empty; a new `load()` clears the old error.
+4. `src/App.vue` shows `Loading...`, `Error: <message>` with a `Retry` button, `Nothing found`, or the list, one at a time.
 
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: the preview updates and the tests rerun every time you save a file.

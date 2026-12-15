@@ -1,9 +1,8 @@
-import { reactive } from 'vue';
-import { fetchLessons } from './api.js';
+import { onMounted, reactive } from 'vue';
 
-export function useRemoteList() {
+export function useRemoteList(loader) {
   const state = reactive({
-    isLoading: false,
+    isLoading: true,
     error: null,
     items: [],
   });
@@ -12,7 +11,7 @@ export function useRemoteList() {
     state.isLoading = true;
     state.error = null;
     try {
-      state.items = await fetchLessons();
+      state.items = await loader();
     } catch (error) {
       state.error = error.message;
       state.items = [];
@@ -20,6 +19,8 @@ export function useRemoteList() {
       state.isLoading = false;
     }
   }
+
+  onMounted(load);
 
   return {
     state,
