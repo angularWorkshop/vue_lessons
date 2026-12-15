@@ -1,24 +1,11 @@
 # Fix Derived State Drift
 
-## Goal
-
-Remove duplicated summary fields and derive them honestly from the cart items.
-
-## What you are training
-
-- recognize duplicated summary state
-- replace summary mutations with computed values
-- keep CTA text tied to the real item count
-
 ## Task
 
-1. Stop mutating the summary object manually.
-2. Derive itemCount, total, and ctaLabel through computed.
-3. Render the derived values in the template.
+`src/App.vue` keeps a `summary` object next to the `cart` and updates it by hand in every button handler. Each handler forgets something: after `Add second item` the total is stale, after `Remove first item` the count and the label are stale, and a price change in the cart updates nothing.
 
-## Run locally
+1. Remove `summary`. Derive the item count, the total and the checkout label from `cart` with `computed`.
+2. The label is `Checkout (1 item)` for one item and `Checkout (N items)` for any other number.
+3. The handlers only change `cart`.
 
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: the preview updates and the tests rerun every time you save a file.
