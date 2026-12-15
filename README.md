@@ -1,24 +1,12 @@
-# Живой поиск с debounce: не спамить API и не дёргать UI лишними запросами
+# Debounced live search
 
-## Goal
-
-Сделать живой поиск, который не стреляет запросом на каждую клавишу и не дёргает интерфейс раньше времени.
-
-## What you are training
-
-- debounce UI-triggered async work
-- test time-based behavior
-- avoid unnecessary requests
+`src/App.vue` searches lessons with `searchLessons` from `src/api.js`. Right now every keystroke sends a request.
 
 ## Task
 
-1. задебаунсь live-search на 300мс
-2. не отправляй лишние запросы во время быстрого ввода
-3. покажи результат только после завершения таймера
+1. Send the request only after the user has stopped typing for 300 ms; only the last value goes out.
+2. Send the trimmed query. An empty or space-only query sends nothing and clears the results.
+3. A pending request is cancelled when the user clears the field or when the screen unmounts.
+4. Results appear as `<li>` items once the answer arrives.
 
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: the preview updates and the tests rerun every time you save a file.

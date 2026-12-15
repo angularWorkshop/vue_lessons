@@ -5,6 +5,8 @@ import { searchLessons } from './api.js';
 const query = ref('');
 const results = ref([]);
 
+// TODO: every keystroke sends a request. Wait until the user stops typing,
+// skip empty queries and make sure nothing fires after the screen is gone.
 async function onInput() {
   results.value = await searchLessons(query.value);
 }
