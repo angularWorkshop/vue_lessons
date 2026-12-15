@@ -1,37 +1,73 @@
-import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import { dirname, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { mount } from '@vue/test-utils';
 import App from '../../src/App.vue';
 
-const currentDir = dirname(fileURLToPath(import.meta.url));
-const appPath = resolve(currentDir, '../../src/App.vue');
+const buttons = (wrapper) => wrapper.findAll('.actions button');
 
-describe('action panel clicks', () => {
-  it('renders the initial state and click handlers', () => {
-    const source = readFileSync(appPath, 'utf8');
-    expect(source).toContain('@click="handlePrimaryAction"');
-    expect(source).toContain('@click="handleSecondaryAction"');
-
+describe('App.vue', () => {
+  it('shows three buttons in order: Запустить, Проверить, Сбросить', () => {
     const wrapper = mount(App);
-    expect(wrapper.text()).toContain('Vue Control Center');
-    expect(wrapper.text()).toContain('������: idle');
-    expect(wrapper.text()).toContain('������: 0');
+    expect(buttons(wrapper).map((button) => button.text())).toEqual(['Запустить', 'Проверить', 'Сбросить']);
+    expect(wrapper.text()).toContain('Статус: idle');
+    expect(wrapper.text()).toContain('Кликов: 0');
+    expect(wrapper.text()).toContain('Последнее действие: none');
   });
 
-  it('updates the panel on the primary action', async () => {
+  it('activates the panel on Запустить', async () => {
     const wrapper = mount(App);
-    await wrapper.findAll('button')[0].trigger('click');
-    expect(wrapper.text()).toContain('������: active');
-    expect(wrapper.text()).toContain('������: 1');
-    expect(wrapper.text()).toContain('��������� ��������: primary');
+
+    await buttons(wrapper)[0].trigger('click');
+
+    expect(wrapper.text()).toContain('Статус: active');
+    expect(wrapper.text()).toContain('Кликов: 1');
+    expect(wrapper.text()).toContain('Последнее действие: primary');
   });
 
-  it('updates the panel on the secondary action', async () => {
+  it('counts every click on Запустить', async () => {
     const wrapper = mount(App);
-    await wrapper.findAll('button')[1].trigger('click');
-    expect(wrapper.text()).toContain('������: review');
-    expect(wrapper.text()).toContain('��������� ��������: secondary');
+
+    await buttons(wrapper)[0].trigger('click');
+    await buttons(wrapper)[0].trigger('click');
+    await buttons(wrapper)[0].trigger('click');
+
+    expect(wrapper.text()).toContain('Кликов: 3');
+  });
+
+  it('sends the panel to review on Проверить without counting it', async () => {
+    const wrapper = mount(App);
+
+    await buttons(wrapper)[0].trigger('click');
+    await buttons(wrapper)[1].trigger('click');
+
+    expect(wrapper.text()).toContain('Статус: review');
+    expect(wrapper.text()).toContain('Последнее действие: secondary');
+    expect(wrapper.text()).toContain('Кликов: 1');
+  });
+
+  it('goes back to active after review', async () => {
+    const wrapper = mount(App);
+
+    await buttons(wrapper)[1].trigger('click');
+    await buttons(wrapper)[0].trigger('click');
+
+    expect(wrapper.text()).toContain('Статус: active');
+    expect(wrapper.text()).toContain('Последнее действие: primary');
+    expect(wrapper.text()).toContain('Кликов: 1');
+  });
+
+  it('resets status, counter and last action on Сбросить', async () => {
+    const wrapper = mount(App);
+
+    await buttons(wrapper)[0].trigger('click');
+    await buttons(wrapper)[0].trigger('click');
+    await buttons(wrapper)[1].trigger('click');
+    await buttons(wrapper)[2].trigger('click');
+
+    expect(wrapper.text()).toContain('Статус: idle');
+    expect(wrapper.text()).toContain('Кликов: 0');
+    expect(wrapper.text()).toContain('Последнее действие: none');
+
+    await buttons(wrapper)[0].trigger('click');
+    expect(wrapper.text()).toContain('Кликов: 1');
   });
 });
