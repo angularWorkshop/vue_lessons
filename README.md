@@ -1,24 +1,12 @@
 # Catalog Screen Components
 
-## Goal
-
-Split one long catalog screen into readable component blocks.
-
-## What you are training
-
-- read a screen as hero, summary, and list blocks
-- compose a parent from child components
-- pass seed data into children through props
-
 ## Task
 
-1. Keep App.vue as the composition root.
-2. Finish CatalogHero.vue, FilterSummary.vue, and ProductList.vue.
-3. Pass the right props from App.vue into the child blocks.
+`src/App.vue` reads `catalogWorkspaceSeed` from `src/catalog-workspace-seed.js` and already places three child components: `CatalogHero`, `FilterSummary` and `ProductList`. The children still show `TODO` placeholders and receive nothing from the parent.
 
-## Run locally
+1. `CatalogHero` declares the props `eyebrow`, `title` and `subtitle` and shows them in its two `p` and the `h1`.
+2. `FilterSummary` declares `summary` and shows it inside `.summary`.
+3. `ProductList` declares `products` and renders one `.card` per product with the title in `h2` and the price in `p`.
+4. `App.vue` passes these values from the seed. The children do not import the seed themselves.
 
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: the preview updates and the tests rerun every time you save a file.
