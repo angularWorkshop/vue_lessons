@@ -1,24 +1,12 @@
-# Честный экран загрузки: показать loading, empty, error и success без конфликтов
+# Fetch screen states
 
-## Goal
-
-Собрать честный экран загрузки с ясными состояниями loading, empty, error и success.
-
-## What you are training
-
-- model async screen states explicitly
-- render mutually exclusive UI branches
-- test loading, empty and error states
+`src/App.vue` loads lessons from `src/api.js` when it mounts. Right now the screen stays blank while the request is pending, after a failure and for an empty list.
 
 ## Task
 
-1. покажи loading сразу после старта
-2. раздели empty, error и success на отдельные ветки
-3. не показывай конфликтующие состояния одновременно
+1. Show `Loading...` from the first render until the request settles.
+2. After a failure show `Error: <message>` and a `Retry` button that loads the list again.
+3. For an empty list show `Nothing found`; otherwise render the lessons as `<li>` items.
+4. Only one state is visible at a time.
 
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: the preview updates and the tests rerun every time you save a file.

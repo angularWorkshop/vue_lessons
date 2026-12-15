@@ -8,25 +8,33 @@ const screen = reactive({
   items: [],
 });
 
-onMounted(async () => {
+async function loadLessons() {
+  screen.isLoading = true;
+  screen.error = null;
   try {
     screen.items = await fetchLessons();
   } catch (error) {
+    screen.items = [];
     screen.error = error.message;
   } finally {
     screen.isLoading = false;
   }
-});
+}
+
+onMounted(loadLessons);
 </script>
 
 <template>
 <main class="screen">
   <section class="panel stack">
     <h1>Fetch States</h1>
-    <p v-if="screen.isLoading">Loading...</p>
-    <p v-else-if="screen.error">Error: {{ screen.error }}</p>
-    <p v-else-if="screen.items.length === 0">Nothing found</p>
-    <ul>
+    <p v-if="screen.isLoading" class="state">Loading...</p>
+    <div v-else-if="screen.error" class="state row">
+      <p>Error: {{ screen.error }}</p>
+      <button type="button" @click="loadLessons">Retry</button>
+    </div>
+    <p v-else-if="screen.items.length === 0" class="state">Nothing found</p>
+    <ul v-else>
       <li v-for="item in screen.items" :key="item.id">{{ item.title }}</li>
     </ul>
   </section>
