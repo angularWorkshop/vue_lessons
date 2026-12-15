@@ -1,24 +1,11 @@
 # Search Box v-model
 
-## Goal
-
-Keep a search child connected to the parent through a clear one-way contract.
-
-## What you are training
-
-- describe modelValue and update:modelValue in a child
-- use v-model on a custom component
-- filter a parent list from child input
-
 ## Task
 
-1. Add the child props and emits contract.
-2. Emit the new query from the input.
-3. Use the child through v-model in App.vue.
+`src/App.vue` keeps the query in `screen.query` and already filters `screen.lessons` by it. `src/components/SearchBox.vue` renders the `Search` input, but it is not connected to the parent: typing does nothing.
 
-## Run locally
+1. `SearchBox` declares the `modelValue` prop and shows it as the input value.
+2. On every input, `SearchBox` emits `update:modelValue` with the typed text. It never changes its own prop.
+3. `App.vue` connects the component to `screen.query` with `v-model`.
 
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: the preview updates and the tests rerun every time you save a file.
