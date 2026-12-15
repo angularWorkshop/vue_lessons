@@ -1,24 +1,12 @@
-# Операционный экран без async-хаоса: стабилизировать loading, empty, error и URL-sync
+# Operations queue: stable loading and search in the URL
 
-## Goal
-
-Собрать операционный экран с честными async-состояниями и синхронизацией query без хаоса в шаблоне.
-
-## What you are training
-
-- coordinate loading, empty, error and query state
-- treat async flow as explicit state machine
-- keep editor screen stable
+`src/OperationsView.vue` shows the operations queue from `fetchOperations` in `src/operations-api.js`. `src/useOperations.js` holds the loading state.
 
 ## Task
 
-1. раздели loading, empty, error и success
-2. свяжи строку фильтра с route query
-3. не смешивай несколько экранных состояний в одной ветке
+1. `useOperations()` returns `{ state, load }` with `loading`, `error`, `items`; only the answer to the latest `load(query)` changes the state.
+2. The screen shows `Loading...`, `Error: <message>` with `Retry`, `Nothing in queue`, or the list, one at a time.
+3. The search lives in the `q` query parameter: opening `/?q=alerts` fills the field and loads that query; typing updates `q` with `router.replace` 300 ms after the last keystroke (trimmed, empty removes `q`).
+4. Navigating to another `q` reloads the queue; nothing fires after the screen unmounts.
 
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: the preview updates and the tests rerun every time you save a file.

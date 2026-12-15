@@ -1,36 +1,47 @@
 <script setup>
-import { onMounted, reactive, ref, watch } from 'vue';
+import { onBeforeUnmount, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import { fetchOperations } from './operations-api.js';
+import { useOperations } from './useOperations.js';
+
+const DELAY_MS = 300;
 
 const route = useRoute();
 const router = useRouter();
-const query = ref(route.query.q ?? '');
-const screen = reactive({
-  loading: true,
-  error: null,
-  items: [],
-});
+const { state, load } = useOperations();
+const query = ref('');
+let timeoutId = null;
 
-async function load() {
-  screen.loading = true;
-  screen.error = null;
-  try {
-    screen.items = await fetchOperations(query.value);
-  } catch (error) {
-    screen.error = error.message;
-    screen.items = [];
-  } finally {
-    screen.loading = false;
-  }
+function queryFromUrl() {
+  return route.query.q ?? '';
 }
 
-watch(query, value => {
-  router.replace({ query: value ? { q: value } : {} });
-  load();
+watch(
+  () => route.query.q,
+  () => {
+    query.value = queryFromUrl();
+    load(queryFromUrl());
+  },
+  { immediate: true },
+);
+
+watch(query, (value) => {
+  clearTimeout(timeoutId);
+  timeoutId = setTimeout(() => {
+    const text = value.trim();
+    if (text === queryFromUrl()) {
+      return;
+    }
+    router.replace({ query: text ? { q: text } : {} });
+  }, DELAY_MS);
 });
 
-onMounted(load);
+onBeforeUnmount(() => {
+  clearTimeout(timeoutId);
+});
+
+function retry() {
+  load(queryFromUrl());
+}
 </script>
 
 <template>
@@ -38,11 +49,14 @@ onMounted(load);
   <article class="panel stack">
     <h1>Operations Queue</h1>
     <input v-model="query" placeholder="Search tasks" />
-    <p v-if="screen.loading">Loading...</p>
-    <p v-else-if="screen.error">Error: {{ screen.error }}</p>
-    <p v-else-if="screen.items.length === 0">Nothing in queue</p>
-    <ul>
-      <li v-for="item in screen.items" :key="item.id">{{ item.title }}</li>
+    <p v-if="state.loading">Loading...</p>
+    <div v-else-if="state.error" class="row">
+      <p>Error: {{ state.error }}</p>
+      <button type="button" @click="retry">Retry</button>
+    </div>
+    <p v-else-if="state.items.length === 0">Nothing in queue</p>
+    <ul v-else>
+      <li v-for="item in state.items" :key="item.id">{{ item.title }}</li>
     </ul>
   </article>
 </section>
