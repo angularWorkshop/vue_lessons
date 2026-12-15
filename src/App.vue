@@ -1,18 +1,29 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import ConfirmModal from './ConfirmModal.vue';
+import type { ConfirmResult } from './types';
 
 const result = ref('pending');
 
-function handleConfirm() {
-  result.value = 'accepted';
+function handleConfirm(payload: ConfirmResult) {
+  result.value = payload.reason ? `accepted: ${payload.reason}` : 'accepted';
+}
+
+function handleCancel() {
+  result.value = 'cancelled';
 }
 </script>
 
 <template>
   <main class="screen">
-    <ConfirmModal title="Archive draft" @confirm="handleConfirm" />
-    <p>{{ result }}</p>
+    <ConfirmModal
+      title="Archive draft"
+      confirm-label="Archive"
+      require-reason
+      @confirm="handleConfirm"
+      @cancel="handleCancel"
+    />
+    <p class="result">{{ result }}</p>
   </main>
 </template>
 
