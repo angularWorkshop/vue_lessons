@@ -1,24 +1,7 @@
-# Отладить баг по воспроизводимому flow: найти причину рассинхрона и починить экран
+# Debug a bug through a reproducible flow
 
-## Goal
+`src/App.vue` is a task list built on `src/useTasks.js`. It looks fine after loading, but users report drift: the `N left` counter stops matching the tasks, the Active / Done list does not change after a toggle or an add, Remove under a filter deletes another task, Cancel does not bring back the old title, and a blank task gets added.
 
-Научиться закреплять контракт компонента или flow через тест, а не только глазами в браузере.
+Reproduce each report in the preview, find the cause and fix it in `src/useTasks.js` and `src/App.vue`. The tests describe the expected behavior; do not change them.
 
-## What you are training
-
-- Vitest + Vue Test Utils
-- public contract testing
-- reproduce bug or flow through tests
-
-## Task
-
-1. сделай тесты говорящими
-2. проверяй публичное поведение, а не внутренности без нужды
-3. оставь зелёный результат после исправления
-
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: the preview updates and the tests rerun every time you save a file.

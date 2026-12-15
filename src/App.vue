@@ -1,11 +1,68 @@
 <script setup>
-import { computed, ref } from 'vue'; const query = ref(''); const items = ['Vue Intro', 'Router Lab']; const visible = computed(() => items.filter(item => item.includes(query.value)));
+import { ref } from 'vue';
+import { useTasks } from './useTasks.js';
+
+const { filter, left, visible, add, toggle, remove, rename } = useTasks([
+  { id: 1, title: 'Write report', done: false },
+  { id: 2, title: 'Book flights', done: true },
+  { id: 3, title: 'Call bank', done: false },
+]);
+
+const newTitle = ref('');
+const editingId = ref(null);
+const draft = ref(null);
+
+function submit() {
+  add(newTitle.value);
+  newTitle.value = '';
+}
+
+function startEdit(task) {
+  editingId.value = task.id;
+  draft.value = task;
+}
+
+function save() {
+  rename(editingId.value, draft.value.title);
+  editingId.value = null;
+}
+
+function cancel() {
+  editingId.value = null;
+}
 </script>
 
 <template>
-<main class="screen"><input v-model="query" /><ul>
-      <li v-for="item in visible" :key="item">{{ item }}</li>
-    </ul></main>
+  <main class="screen">
+    <form class="row" @submit.prevent="submit">
+      <input v-model="newTitle" class="new-task" placeholder="New task" />
+      <button class="add" type="submit">Add</button>
+    </form>
+
+    <nav class="row">
+      <button class="filter-all" type="button" @click="filter = 'all'">All</button>
+      <button class="filter-active" type="button" @click="filter = 'active'">Active</button>
+      <button class="filter-done" type="button" @click="filter = 'done'">Done</button>
+    </nav>
+
+    <ul class="panel stack">
+      <li v-for="(task, index) in visible" :key="task.id" class="task row">
+        <template v-if="editingId === task.id">
+          <input v-model="draft.title" class="edit-input" />
+          <button class="save" type="button" @click="save">Save</button>
+          <button class="cancel" type="button" @click="cancel">Cancel</button>
+        </template>
+        <template v-else>
+          <input class="toggle" type="checkbox" :checked="task.done" @change="toggle(task.id)" />
+          <span class="title">{{ task.title }}</span>
+          <button class="edit" type="button" @click="startEdit(task)">Edit</button>
+          <button class="remove" type="button" @click="remove(index)">Remove</button>
+        </template>
+      </li>
+    </ul>
+
+    <p class="left">{{ left }} left</p>
+  </main>
 </template>
 
 <style scoped>
