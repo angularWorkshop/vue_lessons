@@ -47,6 +47,9 @@ function printHeading(text, color) {
   printDivider();
 }
 
+// A check that runs longer than this is stopped: an endless loop in the code must not hang the terminal.
+const RUN_TIMEOUT_MS = Number(process.env.EDUTEC_RUN_TIMEOUT_MS) || 90_000;
+
 function runCommand(label, command, args) {
   return new Promise(resolve => {
     const child = spawn(command, args, {
@@ -58,6 +61,11 @@ function runCommand(label, command, args) {
     });
 
     let output = '';
+    let timedOut = false;
+    const timer = setTimeout(() => {
+      timedOut = true;
+      child.kill('SIGKILL');
+    }, RUN_TIMEOUT_MS);
 
     child.stdout.on('data', chunk => {
       output += chunk.toString();
@@ -68,10 +76,14 @@ function runCommand(label, command, args) {
     });
 
     child.on('close', code => {
+      clearTimeout(timer);
+      const note = timedOut
+        ? `\n${label} did not finish in ${RUN_TIMEOUT_MS / 1000} s and was stopped. This usually means an endless loop: a redirect to itself, a watcher that changes its own source, or a loop without an exit.`
+        : '';
       resolve({
-        code: code ?? 1,
+        code: timedOut ? 1 : code ?? 1,
         label,
-        output: output.trim(),
+        output: (output.trim() + note).trim(),
       });
     });
   });
