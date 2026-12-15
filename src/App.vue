@@ -1,13 +1,35 @@
 <script setup>
-import { createPinia, setActivePinia } from 'pinia';
-setActivePinia(createPinia());
-
 import { useStatusStore } from './stores/status-store.js';
+
 const store = useStatusStore();
+
+function toggle(post) {
+  store.setStatus(post.id, post.status === 'published' ? 'draft' : 'published');
+}
 </script>
 
 <template>
-<main class="screen"><section class="panel stack"><button type="button" @click="store.publish()">Publish</button><p>{{ store.status }}</p></section></main>
+  <main class="screen">
+    <section class="panel stack">
+      <p class="count">Published: {{ store.publishedCount }}</p>
+      <ul class="stack">
+        <li v-for="post in store.posts" :key="post.id" class="post row" :data-id="post.id">
+          <strong class="title">{{ post.title }}</strong>
+          <span class="status">{{ post.status }}</span>
+          <button
+            type="button"
+            class="toggle"
+            :disabled="store.pending.includes(post.id)"
+            @click="toggle(post)"
+          >
+            {{ post.status === 'published' ? 'Unpublish' : 'Publish' }}
+          </button>
+          <span v-if="store.pending.includes(post.id)" class="saving">Saving...</span>
+        </li>
+      </ul>
+      <p v-if="store.error" class="error">{{ store.error }}</p>
+    </section>
+  </main>
 </template>
 
 <style scoped>
@@ -75,5 +97,23 @@ select {
 ul {
   margin: 0;
   padding-left: 20px;
+}
+
+.post {
+  list-style: none;
+}
+
+.status {
+  color: #475569;
+}
+
+.saving {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.error {
+  margin: 0;
+  color: #b91c1c;
 }
 </style>
