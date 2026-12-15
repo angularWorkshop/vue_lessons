@@ -1,24 +1,10 @@
-# Runtime config и observability: подготовить production-ready клиентский слой без утечки секретов
+# Runtime config and a safe client logger
 
-## Goal
-
-Довести Vue-код до более инженерного уровня: думать о lazy-delivery, SSR-safe access, архитектурных границах и наблюдаемости.
-
-## What you are training
-
-- production-oriented Vue thinking
-- architecture boundaries
-- runtime safety and observability
+A shop admin screen shows its config and logs events into a `Recent events` list. Values come from `.env` through Vite (`import.meta.env`). Right now the app uses the raw env and logs everything, tokens included.
 
 ## Task
 
-1. сделай улучшение явным в коде, а не только в описании
-2. подкрепи поведение тестом или source-check
-3. оставь контракт читаемым для следующего человека
+1. `src/config.js`: `createConfig(env)` returns a frozen object with exactly `apiBaseUrl` (default `/api`, no trailing slash, must be a path or an http(s) URL, otherwise an error mentioning `VITE_API_URL`), `appName` (default `Vue Platform`), `environment` (from `MODE`, default `development`) and `logLevel` (`debug`/`info`/`warn`/`error`; otherwise `warn` in production and `debug` elsewhere). `config` is built from `import.meta.env`.
+2. `src/logger.js`: `createLogger(config, sink)` returns `debug`, `info`, `warn`, `error`; skips messages below `config.logLevel`; writes `[<appName>] <message>` and the details to the matching sink method; values under keys with `token`, `secret`, `password` or `authorization` (any case, nested too) become `[hidden]`, the original details stay untouched.
 
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: the preview updates and the tests rerun every time you save a file.
