@@ -1,9 +1,43 @@
 <script setup>
-import { defineAsyncComponent, ref } from 'vue'; const isOpen = ref(false); const AsyncPanel = defineAsyncComponent(async () => { const module = await import('./AsyncPanel.vue'); return module.default; });
+import { onErrorCaptured, ref } from 'vue';
+import ReportPanel from './ReportPanel.vue';
+
+const isOpen = ref(false);
+const error = ref('');
+
+function open() {
+  error.value = '';
+  isOpen.value = true;
+}
+
+onErrorCaptured(() => {
+  error.value = 'Could not load the report';
+  return false;
+});
 </script>
 
 <template>
-<main class="screen"><button type="button" @click="isOpen=true">Open</button><Teleport to="body"><Suspense><AsyncPanel v-if="isOpen" /><template #fallback><div class="panel">Loading panel...</div></template></Suspense></Teleport></main>
+  <main class="screen">
+    <section class="toolbar panel row">
+      <span>Quarterly numbers</span>
+      <button class="open" type="button" @click="open">Open report</button>
+
+      <Teleport to="body">
+        <div v-if="isOpen" class="modal-backdrop">
+          <div class="modal panel stack" role="dialog" aria-modal="true">
+            <p v-if="error" class="error">{{ error }}</p>
+            <Suspense v-else>
+              <ReportPanel report-id="q4" />
+              <template #fallback>
+                <p class="loading">Loading report…</p>
+              </template>
+            </Suspense>
+            <button class="close" type="button" @click="isOpen = false">Close</button>
+          </div>
+        </div>
+      </Teleport>
+    </section>
+  </main>
 </template>
 
 <style scoped>
@@ -54,6 +88,28 @@ button {
   background: #2563eb;
   color: white;
   cursor: pointer;
+}
+
+.toolbar {
+  justify-content: space-between;
+  overflow: hidden;
+  transform: translateZ(0);
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(15, 23, 42, 0.45);
+}
+
+.modal {
+  width: min(420px, 90vw);
+}
+
+.error {
+  color: #b91c1c;
 }
 
 button[disabled] {
