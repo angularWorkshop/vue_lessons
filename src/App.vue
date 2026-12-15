@@ -1,9 +1,40 @@
 <script setup lang="ts">
-import { reactive } from 'vue';
-interface ProfileForm { name: string; email: string; }
-const form = reactive<ProfileForm>({ name: '', email: '' });
+import { ref } from 'vue';
+import { emptyProfile, validateProfile } from './profile';
+import type { ProfileForm } from './profile';
+import { useForm } from './useForm';
+
+const form = useForm(emptyProfile, validateProfile);
+const { values, errors, dirty } = form;
+const saved = ref<ProfileForm | null>(null);
+
+function save() {
+  form.submit((result) => {
+    saved.value = result;
+  });
+}
 </script>
-<template><main class="screen"><input v-model="form.name" /><input v-model="form.email" /><p>{{ form.name || 'Guest' }}</p></main></template>
+
+<template>
+  <main class="screen">
+    <form class="panel stack" @submit.prevent="save">
+      <label>Name <input v-model="values.name" class="name" /></label>
+      <p v-if="errors.name" class="error error-name">{{ errors.name }}</p>
+      <label>Email <input v-model="values.email" class="email" /></label>
+      <p v-if="errors.email" class="error error-email">{{ errors.email }}</p>
+      <label>Age <input v-model.number="values.age" class="age" type="number" /></label>
+      <p v-if="errors.age" class="error error-age">{{ errors.age }}</p>
+      <label><input v-model="values.newsletter" class="newsletter" type="checkbox" /> Newsletter</label>
+      <p v-if="dirty" class="dirty">Unsaved changes</p>
+      <div class="row">
+        <button type="submit" class="save">Save</button>
+        <button type="button" class="reset" @click="form.reset()">Reset</button>
+      </div>
+      <p v-if="saved" class="saved">Saved: {{ saved.name }}, {{ saved.age }}{{ saved.newsletter ? ', newsletter' : '' }}</p>
+    </form>
+  </main>
+</template>
+
 <style scoped>:global(body) {
   margin: 0;
 }
