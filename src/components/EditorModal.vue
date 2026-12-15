@@ -18,7 +18,7 @@ const emit = defineEmits(['save', 'close']);
     </label>
     <div class="actions">
       <button type="button" @click="emit('close')">Close</button>
-      <button type="button" @click="emit('save', props.product)">Save</button>
+      <button type="button">Save</button>
     </div>
   </section>
 </template>
