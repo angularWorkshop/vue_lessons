@@ -1,27 +1,58 @@
-import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import { dirname, resolve } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { mount } from '@vue/test-utils';
 import App from '../../src/App.vue';
+import ProfileNameField from '../../src/components/ProfileNameField.vue';
 
-const currentDir = dirname(fileURLToPath(import.meta.url));
-const childPath = resolve(currentDir, '../../src/components/ProfileNameField.vue');
+afterEach(() => {
+  vi.restoreAllMocks();
+});
 
 describe('defineModel profile field', () => {
-  it('uses defineModel in the child component', () => {
-    const source = readFileSync(childPath, 'utf8');
-    expect(source).toContain('defineModel');
+  it('starts with the parent name in the field and in the preview', () => {
+    const wrapper = mount(App);
+    expect(wrapper.get('input').element.value).toBe('Аня');
+    expect(wrapper.get('.preview').text()).toBe('Preview: Аня');
   });
 
   it('updates the parent preview through the child input', async () => {
     const wrapper = mount(App);
     await wrapper.get('input').setValue('Мила');
-    expect(wrapper.text()).toContain('Preview: Мила');
+    expect(wrapper.get('.preview').text()).toBe('Preview: Мила');
   });
 
-  it('keeps the initial parent value before editing', () => {
+  it('edits the name without mutating the prop', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const wrapper = mount(App);
-    expect(wrapper.text()).toContain('Preview: Аня');
+    await wrapper.get('input').setValue('Олег');
+    expect(warn).not.toHaveBeenCalled();
+  });
+
+  it('shows the parent value again after Reset', async () => {
+    const wrapper = mount(App);
+    await wrapper.get('input').setValue('Мила');
+    await wrapper.get('.reset').trigger('click');
+    expect(wrapper.get('input').element.value).toBe('Аня');
+    expect(wrapper.get('.preview').text()).toBe('Preview: Аня');
+  });
+
+  it('empties the name in the parent with Clear', async () => {
+    const wrapper = mount(App);
+    await wrapper.get('.clear').trigger('click');
+    expect(wrapper.get('input').element.value).toBe('');
+    expect(wrapper.get('.preview').text()).toBe('Preview:');
+  });
+
+  it('emits update:modelValue from the field and from Clear', async () => {
+    const field = mount(ProfileNameField, { props: { modelValue: 'Олег' } });
+    await field.get('input').setValue('Олеся');
+    await field.get('.clear').trigger('click');
+    expect(field.emitted('update:modelValue')).toEqual([['Олеся'], ['']]);
+  });
+
+  it('shows a new modelValue passed by the parent', async () => {
+    const field = mount(ProfileNameField, { props: { modelValue: 'Олег' } });
+    expect(field.get('input').element.value).toBe('Олег');
+    await field.setProps({ modelValue: 'Вера' });
+    expect(field.get('input').element.value).toBe('Вера');
   });
 });

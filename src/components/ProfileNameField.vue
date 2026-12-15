@@ -2,6 +2,10 @@
 const props = defineProps({
   modelValue: String,
 });
+
+function clearName() {
+  // TODO: empty the name in the parent too.
+}
 </script>
 
 <template>
@@ -9,6 +13,7 @@ const props = defineProps({
     Profile name
     <input type="text" v-model="props.modelValue" />
   </label>
+  <button type="button" class="clear" @click="clearName">Clear</button>
 </template>
 
 <style scoped>
