@@ -4,6 +4,7 @@ import { filtersSeed } from './filters-seed.js';
 
 const storageKey = 'catalog-filters';
 
+// TODO: keep localStorage and the tab title in step with these filters.
 const filters = reactive({
   ...filtersSeed,
 });

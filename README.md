@@ -1,24 +1,11 @@
 # Watch Filters Autosave
 
-## Goal
-
-Use watch as an external synchronization bridge for storage and document title.
-
-## What you are training
-
-- treat watch as a side-effect bridge
-- save reactive filters into localStorage
-- sync document.title with the active query
-
 ## Task
 
-1. Persist the filters through watch.
-2. Update document.title from the current query.
-3. Keep the input handlers free from storage and title logic.
+`src/App.vue` keeps the catalog filters (`query`, `level`) in the reactive `filters` object bound to the `Query` input and the `Level` select. Nothing outside Vue knows about them yet.
 
-## Run locally
+1. Save `filters` into `localStorage` under the `catalog-filters` key as JSON `{ "query": …, "level": … }` right after the screen appears and after every change of either filter.
+2. Set `document.title` to `Catalog: <query>` right after the screen appears and whenever the query changes; for an empty query the title is `Catalog`. Changing only the level does not touch the title.
+3. Use `watch` for both, so changes made outside the form are saved too.
 
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: the preview updates and the tests rerun every time you save a file.
