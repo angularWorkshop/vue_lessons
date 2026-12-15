@@ -1,24 +1,8 @@
-# Scoped slots для строк и статусов: собрать таблицу без жёсткой привязки к одному шаблону
+# Scoped Slots for Rows and Status Cells
 
-## Goal
+`src/ReportTable.vue` draws a table from `columns` and `rows`, but every cell shows the raw value and an empty table shows nothing.
 
-Сделать UI-композицию гибкой и читаемой за счёт слотов и специальных Vue-механик, а не через десять жёстких props.
+1. In `src/ReportTable.vue`, give every cell a slot named `cell-<column key>` with `row`, `value` and `index`, falling back to the raw value. Add an `.report-empty` row with an `empty` slot (fallback `No rows`) when there are no rows.
+2. In `src/App.vue`, fill the slots: title with `.owner`, status as an uppercase `.status` badge with `status-<value>`, a `.retry` button for rows that are not ok, and `All checks pass` for an empty table.
 
-## What you are training
-
-- slots or advanced rendering patterns
-- keep flexible component contracts readable
-- test real UI behavior
-
-## Task
-
-1. сделай публичный контракт компонента явным
-2. используй slots там, где шаблон должен оставаться гибким
-3. убедись, что поведение видно прямо в тестах
-
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: the preview updates and the tests rerun every time you save a file.

@@ -1,9 +1,45 @@
 <script setup>
-import ReportTable from './ReportTable.vue'; const rows = [{ id: 'r1', title: 'Checkout', status: 'ok' }];
+import { computed, ref } from 'vue';
+import ReportTable from './ReportTable.vue';
+
+const columns = [
+  { key: 'title', label: 'Check' },
+  { key: 'status', label: 'Status' },
+  { key: 'actions', label: '' },
+];
+
+const rows = ref([
+  { id: 'r1', title: 'Checkout', owner: 'Anna', status: 'ok' },
+  { id: 'r2', title: 'Payments', owner: 'Igor', status: 'fail' },
+  { id: 'r3', title: 'Search', owner: 'Mira', status: 'slow' },
+]);
+
+const onlyProblems = ref(false);
+const lastRetried = ref('');
+
+const visibleRows = computed(() =>
+  onlyProblems.value ? rows.value.filter((row) => row.status !== 'ok') : rows.value,
+);
+
+function retry(id) {
+  const row = rows.value.find((item) => item.id === id);
+  row.status = 'ok';
+  lastRetried.value = row.title;
+}
 </script>
 
 <template>
-<main class="screen"><ReportTable :rows="rows"><template #cell-status="{ row }"><strong>{{ row.status.toUpperCase() }}</strong></template></ReportTable></main>
+  <main class="screen">
+    <label class="row">
+      <input v-model="onlyProblems" class="only-problems" type="checkbox" />
+      Only problems
+    </label>
+
+    <!-- TODO: status badge, owner, Retry button and the empty-table text come from this screen. -->
+    <ReportTable :columns="columns" :rows="visibleRows" />
+
+    <p v-if="lastRetried" class="log">Retried {{ lastRetried }}</p>
+  </main>
 </template>
 
 <style scoped>
@@ -22,54 +58,46 @@ import ReportTable from './ReportTable.vue'; const rows = [{ id: 'r1', title: 'C
   font-family: Arial, sans-serif;
 }
 
-.panel {
-  padding: 18px;
-  border-radius: 18px;
-  background: white;
-  border: 1px solid #dbeafe;
-}
-
-.stack {
-  display: grid;
-  gap: 12px;
-}
-
 .row {
   display: flex;
   gap: 8px;
   align-items: center;
-  flex-wrap: wrap;
 }
 
-button,
-input,
-select {
-  font: inherit;
+.owner {
+  display: block;
+  color: #64748b;
+}
+
+.status {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.status-ok {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-fail {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.status-slow {
+  background: #fef9c3;
+  color: #854d0e;
 }
 
 button {
+  font: inherit;
   border: 0;
   border-radius: 12px;
-  padding: 10px 14px;
+  padding: 6px 12px;
   background: #2563eb;
   color: white;
   cursor: pointer;
-}
-
-button[disabled] {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-input,
-select {
-  padding: 10px 12px;
-  border-radius: 12px;
-  border: 1px solid #cbd5e1;
-}
-
-ul {
-  margin: 0;
-  padding-left: 20px;
 }
 </style>
