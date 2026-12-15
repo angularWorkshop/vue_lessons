@@ -1,24 +1,10 @@
-# Lazy routes и async panels: разгрузить старт приложения без деградации навигации
+# Lazy routes and async panels
 
-## Goal
-
-Довести Vue-код до более инженерного уровня: думать о lazy-delivery, SSR-safe access, архитектурных границах и наблюдаемости.
-
-## What you are training
-
-- production-oriented Vue thinking
-- architecture boundaries
-- runtime safety and observability
+A small shop admin: Home, Reports and Settings pages behind Vue Router, and a heavy chart panel on Reports. Right now every page and the chart are in the startup bundle.
 
 ## Task
 
-1. сделай улучшение явным в коде, а не только в описании
-2. подкрепи поведение тестом или source-check
-3. оставь контракт читаемым для следующего человека
+1. `src/router.js`: keep `HomePage` imported directly; `ReportsPage`, `SettingsPage` and `NotFoundPage` load only when their route is opened.
+2. `src/pages/ReportsPage.vue`: the chart is hidden at first; the `.toggle-chart` button (`Show chart` / `Hide chart`) shows and hides it. The `ChartPanel` code loads on the first click, `PanelLoading` (`Loading chart...`) shows right away while it loads, `PanelError` (`Chart failed to load`) shows if the load fails. Showing the chart again does not load it again.
 
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: the preview updates and the tests rerun every time you save a file.
