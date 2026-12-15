@@ -1,9 +1,38 @@
 <script setup lang="ts">
+import { computed, ref } from 'vue';
+import DataTable from './DataTable.vue';
 import type { Column, Row } from './types';
-const columns: Column[] = [{ key: 'name', label: 'Name' }, { key: 'level', label: 'Level' }];
-const rows: Row[] = [{ id: 'u1', name: 'Nina', level: 'beginner' }];
+
+const columns: Column[] = [
+  { key: 'name', label: 'Name' },
+  { key: 'level', label: 'Level' },
+  { key: 'score', label: 'Score', align: 'right', format: (row) => `${row.score} pts` },
+];
+
+const rows: Row[] = [
+  { id: 'u1', name: 'Nina', level: 'beginner', score: 42 },
+  { id: 'u2', name: 'Oleg', level: 'advanced', score: 87 },
+  { id: 'u3', name: 'Anna', level: 'advanced', score: 15 },
+];
+
+const sortKey = ref<keyof Row | null>(null);
+
+const sortedRows = computed(() => {
+  const key = sortKey.value;
+  if (!key) return rows;
+  return [...rows].sort((a, b) => String(a[key]).localeCompare(String(b[key]), 'en', { numeric: true }));
+});
 </script>
-<template><main class="screen"><table><tr><th v-for="column in columns" :key="column.key">{{ column.label }}</th></tr><tr v-for="row in rows" :key="row.id"><td>{{ row.name }}</td><td>{{ row.level }}</td></tr></table></main></template>
+
+<template>
+  <main class="screen">
+    <section class="panel stack">
+      <DataTable :columns="columns" :rows="sortedRows" @sort="sortKey = $event" />
+      <p class="sorted-by">Sorted by: {{ sortKey ?? 'none' }}</p>
+    </section>
+  </main>
+</template>
+
 <style scoped>:global(body) {
   margin: 0;
 }
