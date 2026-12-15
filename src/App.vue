@@ -1,20 +1,17 @@
-<script setup>
-import { studentProfile } from './student-profile.js';
-</script>
-
 <template>
   <article class="profile-card">
-    <p class="profile-card__eyebrow">TODO label</p>
-    <h1>TODO name</h1>
-    <p class="profile-card__role">TODO role</p>
-    <p>TODO track</p>
-    <p>TODO goal</p>
-    <p>TODO skills</p>
-    <button type="button">TODO action</button>
+    <p class="profile-card__eyebrow">EduTec Vue Student</p>
+    <h1>TODO</h1>
+    <p class="profile-card__role">TODO</p>
+    <p>Текущий трек: TODO</p>
+    <p>Главная цель: TODO</p>
+    <p>Фокус навыков: TODO</p>
+    <button type="button">TODO</button>
   </article>
 </template>
 
-<style scoped>
+<!-- The texts live in ./student-profile.js. These styles must apply to this component only. -->
+<style>
 .profile-card {
   min-height: 100vh;
   padding: 32px;
