@@ -1,15 +1,22 @@
 <script setup>
-import { createPinia, setActivePinia } from 'pinia';
-setActivePinia(createPinia());
-
-import { onMounted } from 'vue';
 import { useUiStore } from './stores/ui-store.js';
-const store = useUiStore();
-onMounted(() => store.hydrate());
+
+const ui = useUiStore();
 </script>
 
 <template>
-<main class="screen"><section class="panel stack"><button type="button" @click="store.toggle()">Toggle theme</button><p>{{ store.theme }}</p></section></main>
+  <main class="screen" :class="ui.screenClass">
+    <section class="panel stack">
+      <p class="theme">Theme: {{ ui.theme }}</p>
+      <p class="density">Density: {{ ui.density }}</p>
+      <div class="row">
+        <button type="button" class="toggle" @click="ui.toggleTheme()">Toggle theme</button>
+        <button type="button" class="comfortable" @click="ui.setDensity('comfortable')">Comfortable</button>
+        <button type="button" class="compact" @click="ui.setDensity('compact')">Compact</button>
+        <button type="button" class="reset" @click="ui.reset()">Reset</button>
+      </div>
+    </section>
+  </main>
 </template>
 
 <style scoped>
@@ -77,5 +84,23 @@ select {
 ul {
   margin: 0;
   padding-left: 20px;
+}
+
+.theme-dark {
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+.theme-dark .panel {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+.density-compact .panel {
+  padding: 8px;
+}
+
+.density-compact .stack {
+  gap: 4px;
 }
 </style>

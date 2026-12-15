@@ -1,24 +1,11 @@
-# Persistence в store: сохранить пользовательские настройки и восстановить их после старта
+# Save user preferences and restore them on startup
 
-## Goal
-
-Сделать глобальное состояние явным и читаемым через Pinia, а не через случайные копии данных по компонентам.
-
-## What you are training
-
-- Pinia stores as explicit contracts
-- state + getters + actions
-- test how UI reacts to store changes
+`src/stores/ui-store.js` keeps the theme (`light`, `dark`) and the density (`comfortable`, `compact`). `src/App.vue` shows them and has the `Toggle theme`, `Comfortable`, `Compact` and `Reset` buttons. After a reload everything goes back to the defaults.
 
 ## Task
 
-1. держи состояние в store, а не в случайных локальных копиях
-2. используй getter или action там, где есть производное поведение
-3. сделай так, чтобы экран честно читал store-состояние
+1. Action `restore()` reads JSON from `localStorage` under `STORAGE_KEY` (`ui-preferences`). Broken JSON, a missing field or an unknown value keeps that field's default.
+2. Function `persistUi(store)` saves `{ theme, density }` after every change of the store, including `$patch`.
+3. In `src/main.js` call both before mounting, so the first render already shows the saved values. Starting the app writes nothing.
 
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: the preview updates and the tests rerun every time you save a file.
