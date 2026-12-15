@@ -1,42 +1,32 @@
 <script setup>
-import { computed, defineComponent, inject, provide, reactive } from 'vue';
+import { provide, reactive } from 'vue';
+import ThemePanel from './components/ThemePanel.vue';
 
 const themeState = reactive({
   mode: 'light',
   accent: 'sky',
 });
 
-provide('theme-context', themeState);
-
-const badgeClass = computed(() => ['badge', themeState.mode]);
-
 function toggleTheme() {
   themeState.mode = themeState.mode === 'light' ? 'dark' : 'light';
   themeState.accent = themeState.mode === 'light' ? 'sky' : 'amber';
 }
 
-const ThemeBadge = defineComponent({
-  name: 'ThemeBadge',
-  setup() {
-    const theme = inject('theme-context');
-    return { theme };
-  },
-  template: '<p :class="[\'badge\', theme.mode]">Theme: {{ theme.mode }} / {{ theme.accent }}</p>',
-});
+provide('theme-context', themeState);
 </script>
 
 <template>
 <main class="screen">
   <section class="panel stack">
     <h1>Theme Context</h1>
-    <button type="button" @click="toggleTheme">Toggle theme</button>
-    <ThemeBadge />
+    <button type="button" class="toggle" @click="toggleTheme">Toggle theme</button>
+    <ThemePanel />
   </section>
 </main>
 </template>
 
-<style scoped>
-:global(body) {
+<style>
+body {
   margin: 0;
 }
 
