@@ -1,24 +1,12 @@
-# Topic 1.2 - Split the Workspace into SFC Files
-
-## Goal
-
-This exercise shows that a Vue screen does not have to live in one huge file: even the first workspace can be split into several focused components.
-
-## What you are training
-
-- read the root component as a composition point
-- work with several SFC files inside one small feature
-- understand how a component tree becomes a screen
+# Topic 1.2 - Split the Workspace into SFCs
 
 ## Task
 
-1. Keep App.vue as the root composition point with WorkspaceHero and WorkspaceChecklist.
-2. Finish both child components so they render real data from workspace-overview.js.
-3. Make the composed screen match the expected title, texts, checklist items, and CTA button.
+The whole workspace screen lives in `src/App.vue`: two blocks, `.hero-card` and `.checklist-card`, and all their styles. The files `src/components/WorkspaceHero.vue` and `src/components/WorkspaceChecklist.vue` are empty.
 
-## Run locally
+1. Move the `.hero-card` block with its markup, data and styles into `src/components/WorkspaceHero.vue`.
+2. Move the `.checklist-card` block the same way into `src/components/WorkspaceChecklist.vue`.
+3. In `src/App.vue`, keep `<main class="workspace-shell">` and render the two components inside it: the hero first, the checklist second.
+4. Each component takes its texts from `src/workspace-overview.js` and has its own `<style scoped>`.
 
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: the preview updates and the tests rerun every time you save a file.
