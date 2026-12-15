@@ -6,7 +6,7 @@ import { bootcampScreen } from './bootcamp-screen.js';
   <main class="screen" data-testid="app-shell">
     <p class="eyebrow">{{ bootcampScreen.productLabel }}</p>
     <h1>{{ bootcampScreen.title }}</h1>
-    <p>Добро пожаловать, {{ bootcampScreen.studentName }}. Ты продолжаешь путь после JS и TS и входишь в Vue через первый рабочий экран.</p>
+    <p>Добро пожаловать, {{ bootcampScreen.studentName }}. Это твой первый экран на Vue.</p>
     <p>Текущий трек: {{ bootcampScreen.currentTrack }}</p>
     <p>Следующий шаг: {{ bootcampScreen.nextLesson }}</p>
     <button type="button">{{ bootcampScreen.ctaLabel }}</button>
