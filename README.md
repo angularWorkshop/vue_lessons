@@ -1,24 +1,14 @@
 # Cart Computed Totals
 
-## Goal
-
-Move subtotal, discount, total, and checkout state into honest computed values.
-
-## What you are training
-
-- derive values from source state through computed
-- keep the template focused on ready values
-- recalculate totals after quantity changes
-
 ## Task
 
-1. Replace the hardcoded totals with computed values.
-2. Keep quantity changes as the source of truth.
-3. Render subtotal, discount, total, and checkout state from the computed model.
+The cart in `src/App.vue` shows rows with `-` / `+`, a `Promo: on|off` toggle, `Subtotal`, `Discount`, `Total` and a `Checkout` button. The four derived values are plain constants, so nothing on the screen follows the cart.
 
-## Run locally
+1. `subtotal` is the sum of `price * quantity` over all items.
+2. `discount` is `200` when the promo is on and `subtotal` is at least `1000`, otherwise `0`.
+3. `total` is `subtotal - discount`.
+4. `Checkout` is disabled while `total` is `0`.
 
-```bash
-npm install
-npm run test
-```
+Derive all four with `computed`, so they follow the buttons and any other change to `cart`.
+
+Everything runs in StackBlitz: the preview updates and the tests rerun every time you save a file.

@@ -3,13 +3,18 @@ import { computed, reactive } from 'vue';
 import { cartSeed } from './cart-seed.js';
 
 const cart = reactive({
-  ...cartSeed,
+  promoApplied: cartSeed.promoApplied,
+  items: cartSeed.items.map(item => ({ ...item })),
 });
 
 const subtotal = computed(() => cart.items.reduce((sum, item) => sum + item.price * item.quantity, 0));
 const discount = computed(() => (cart.promoApplied && subtotal.value >= 1000 ? 200 : 0));
 const total = computed(() => subtotal.value - discount.value);
 const canCheckout = computed(() => total.value > 0);
+
+function togglePromo() {
+  cart.promoApplied = !cart.promoApplied;
+}
 
 function increase(itemId) {
   const item = cart.items.find(entry => entry.id === itemId);
@@ -30,6 +35,7 @@ function decrease(itemId) {
       <button type="button" @click="decrease(item.id)">-</button>
       <button type="button" @click="increase(item.id)">+</button>
     </article>
+    <button type="button" class="promo" @click="togglePromo">Promo: {{ cart.promoApplied ? 'on' : 'off' }}</button>
     <p>Subtotal: {{ subtotal }}</p>
     <p>Discount: {{ discount }}</p>
     <p>Total: {{ total }}</p>
