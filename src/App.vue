@@ -1,18 +1,38 @@
 <script setup>
+import { reactive } from 'vue';
 import { statusCardSeed } from './status-card-seed.js';
 
-const card = {
+const card = reactive({
   ...statusCardSeed,
-};
+});
 
-// TODO: make the card reactive and connect class/attribute bindings.
+function markChecked() {
+  card.status = 'ok';
+  card.statusLabel = 'Привязки проверены';
+}
+
+function togglePinned() {
+  card.isPinned = !card.isPinned;
+}
+
+function toggleCompact() {
+  card.isCompact = !card.isCompact;
+}
+
+// TODO: the state changes on every click, but the card looks the same.
+// Bind the classes and the attributes of the card and of the toggle buttons to card.
 </script>
 
 <template>
   <section class="status-card">
-    <p class="eyebrow">TODO label</p>
-    <h1>TODO title</h1>
-    <p>TODO status</p>
+    <p class="eyebrow">{{ card.statusLabel }}</p>
+    <h1>{{ card.title }}</h1>
+    <p>Состояние: {{ card.status }}</p>
+    <div class="actions">
+      <button type="button" @click="markChecked">Отметить проверенным</button>
+      <button type="button" @click="togglePinned">Закрепить</button>
+      <button type="button" @click="toggleCompact">Компактный вид</button>
+    </div>
   </section>
 </template>
 
@@ -61,5 +81,26 @@ h1 {
 
 p {
   font-size: 18px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+button {
+  padding: 10px 16px;
+  border: 1px solid #ea580c;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #7c2d12;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+button[aria-pressed="true"] {
+  background: #ea580c;
+  color: #ffffff;
 }
 </style>
