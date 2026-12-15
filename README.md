@@ -1,24 +1,11 @@
-# Общие предпочтения без prop drilling: вынести theme и density в Pinia
+# Shared preferences in Pinia
 
-## Goal
-
-Сделать глобальное состояние явным и читаемым через Pinia, а не через случайные копии данных по компонентам.
-
-## What you are training
-
-- Pinia stores as explicit contracts
-- state + getters + actions
-- test how UI reacts to store changes
+`src/App.vue` keeps the theme and density in its own state and passes them to `SettingsPanel` and `PreviewCard` through props and events. Move them into the store in `src/stores/preferences-store.js`.
 
 ## Task
 
-1. держи состояние в store, а не в случайных локальных копиях
-2. используй getter или action там, где есть производное поведение
-3. сделай так, чтобы экран честно читал store-состояние
+1. Store getters: `isDark`, `panelClass` (`theme-<theme> density-<density>`).
+2. Store actions: `toggleTheme()`, `setDensity(value)` (only `comfortable` or `compact`), `reset()`.
+3. `SettingsPanel.vue` and `PreviewCard.vue` read and change the store directly, without props; `App.vue` renders them without props and puts `panelClass` on the panel.
 
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: the preview updates and the tests rerun every time you save a file.
