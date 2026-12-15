@@ -10,6 +10,20 @@ const productState = reactive({
   discountPercent: productCardSeed.discountPercent,
   inStock: productCardSeed.inStock,
 });
+
+function decrease() {
+  if (quantity.value > 1) {
+    quantity.value -= 1;
+  }
+}
+
+function increase() {
+  quantity.value += 1;
+}
+
+function toggleStock() {
+  productState.inStock = !productState.inStock;
+}
 </script>
 
 <template>
@@ -21,6 +35,11 @@ const productState = reactive({
     <p>Количество: {{ quantity }}</p>
     <p>В наличии: {{ productState.inStock ? 'да' : 'нет' }}</p>
     <p>Итог: {{ productState.basePrice * quantity * (1 - productState.discountPercent / 100) }} ₽</p>
+    <div class="actions">
+      <button type="button" @click="decrease">−</button>
+      <button type="button" @click="increase">+</button>
+      <button type="button" @click="toggleStock">Сменить наличие</button>
+    </div>
   </article>
 </template>
 
@@ -55,5 +74,21 @@ h1 {
 p {
   margin: 0;
   font-size: 18px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+button {
+  min-width: 44px;
+  padding: 10px 16px;
+  border: 1px solid #42b883;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #123524;
+  font-size: 16px;
+  font-weight: 700;
 }
 </style>
