@@ -1,24 +1,12 @@
-# SSR-safe код на клиенте: защитить доступ к window и исключить hydration-конфликт
+# SSR-safe browser access
 
-## Goal
-
-Довести Vue-код до более инженерного уровня: думать о lazy-delivery, SSR-safe access, архитектурных границах и наблюдаемости.
-
-## What you are training
-
-- production-oriented Vue thinking
-- architecture boundaries
-- runtime safety and observability
+A display settings screen: the saved theme from `localStorage`, the window width and a `Switch theme` button. It works in the preview, but crashes when rendered without a browser and its first render in the browser differs from the server HTML.
 
 ## Task
 
-1. сделай улучшение явным в коде, а не только в описании
-2. подкрепи поведение тестом или source-check
-3. оставь контракт читаемым для следующего человека
+1. `src/browser.js`: `isBrowser()`, `readTheme()`, `saveTheme(theme)` and `readViewportWidth()` work without `window` (`false`, `light`, nothing, `null`), ignore an unknown saved theme and never throw when storage is blocked.
+2. `src/App.vue`: the first render is the same everywhere (`Theme: light`, `Width: unknown`); the saved theme and the width appear after the component is mounted; the `resize` listener is added after mounting and removed on unmount.
 
-## Run locally
+`tests/unit/server.test.js` runs in Node without `window`; `tests/unit/app.test.js` runs in a browser-like environment and checks hydration of the server HTML.
 
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: the preview updates and the tests rerun every time you save a file.
