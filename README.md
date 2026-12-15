@@ -1,24 +1,14 @@
-# Optimistic UI через Pinia: обновить статус записи с откатом при ошибке
+# Optimistic status update with Pinia
 
-## Goal
-
-Сделать глобальное состояние явным и читаемым через Pinia, а не через случайные копии данных по компонентам.
-
-## What you are training
-
-- Pinia stores as explicit contracts
-- state + getters + actions
-- test how UI reacts to store changes
+`src/App.vue` lists two posts with their status and a `Publish` / `Unpublish` button. `src/status-api.js` imitates a server that answers after a delay and can reject a change.
 
 ## Task
 
-1. держи состояние в store, а не в случайных локальных копиях
-2. используй getter или action там, где есть производное поведение
-3. сделай так, чтобы экран честно читал store-состояние
+In `src/stores/status-store.js`:
 
-## Run locally
+1. Getter `publishedCount` for the `Published: N` line.
+2. Action `setStatus(id, status)`: show the new status right away, add the id to `pending` while the server answers, keep the status on success.
+3. On failure put the previous status back and set `error` to `Could not save "<title>": <message>`. The next save clears `error`.
+4. While a post is in `pending`, repeated calls for it send nothing.
 
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: the preview updates and the tests rerun every time you save a file.
