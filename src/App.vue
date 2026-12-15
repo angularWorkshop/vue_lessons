@@ -1,9 +1,27 @@
 <script setup>
+import { ref } from 'vue';
 import DataCard from './DataCard.vue';
+
+const courses = ref(['Vue Intro', 'Pinia', 'Router']);
+const drafts = ref([]);
+const refreshed = ref(0);
+
+function addCourse() {
+  courses.value.push(`Course ${courses.value.length + 1}`);
+}
+
+function createDraft() {
+  drafts.value.push(`Draft ${drafts.value.length + 1}`);
+}
 </script>
 
 <template>
-<main class="screen"><DataCard><template #header><h1>Catalog</h1></template><template #actions><button type="button">Refresh</button></template><p>Loaded items</p></DataCard></main>
+  <main class="screen">
+    <!-- TODO: pass the markup through slots instead of props. -->
+    <DataCard title="Catalog" class="catalog" :badge="courses.length" :items="courses" action-label="Add" @action="addCourse" />
+    <DataCard title="Drafts" class="drafts" :empty="drafts.length === 0" :items="drafts" empty-text="No drafts yet." />
+    <DataCard title="Archive" class="archive" empty />
+  </main>
 </template>
 
 <style scoped>
