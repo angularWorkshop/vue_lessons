@@ -4,12 +4,12 @@ import { bootcampScreen } from './bootcamp-screen.js';
 
 <template>
   <main class="screen" data-testid="app-shell">
-    <p class="eyebrow">TODO label</p>
-    <h1>TODO title</h1>
-    <p>TODO welcome</p>
-    <p>TODO track</p>
-    <p>TODO next lesson</p>
-    <button type="button">TODO action</button>
+    <p class="eyebrow">TODO</p>
+    <h1>TODO</h1>
+    <p>Добро пожаловать, TODO. Это твой первый экран на Vue.</p>
+    <p>Текущий трек: TODO</p>
+    <p>Следующий шаг: TODO</p>
+    <button type="button">TODO</button>
   </main>
 </template>
 

@@ -1,5 +1,5 @@
 import { createApp } from 'vue';
 import App from './App.vue';
 
-// TODO: mount the Vue app into the #app element.
+// TODO: the app is created, but the page is still empty. Make it show up on the page.
 createApp(App);
