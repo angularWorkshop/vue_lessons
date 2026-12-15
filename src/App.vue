@@ -1,19 +1,21 @@
 <script setup>
 import { ref } from 'vue';
 
-const isOpen = ref(false);
+const filtersOpen = ref(false);
+const sortOpen = ref(false);
+
+function closeFilters() {
+  filtersOpen.value = false;
+}
+
+function closeSort() {
+  sortOpen.value = false;
+}
 
 const vClickOutside = {
-  mounted(el, binding) {
-    const handler = () => {
-      binding.value();
-    };
-    document.addEventListener('click', handler);
-    el.__outsideHandler = handler;
-  },
-  unmounted(el) {
-    document.removeEventListener('click', el.__outsideHandler);
-  },
+  // TODO: while the element is on the page, react to clicks anywhere in the document.
+  // A click outside the element calls the function passed to the directive; a click inside it does nothing.
+  // When the element leaves the page, stop listening.
 };
 </script>
 
@@ -21,10 +23,21 @@ const vClickOutside = {
 <main class="screen">
   <section class="panel stack">
     <h1>Click Outside</h1>
-    <button type="button" @click="isOpen = !isOpen">Toggle</button>
-    <div v-if="isOpen" v-click-outside="() => (isOpen = false)" class="panel dropdown">
-      <p>Dropdown content</p>
-      <button type="button">Inner action</button>
+    <div class="row">
+      <div v-click-outside="closeFilters" class="menu filters">
+        <button type="button" class="toggle" @click="filtersOpen = !filtersOpen">Filters</button>
+        <div v-if="filtersOpen" class="panel dropdown">
+          <p>Show <strong>only new</strong> items</p>
+          <button type="button" class="inner">Apply</button>
+        </div>
+      </div>
+      <div v-click-outside="closeSort" class="menu sort">
+        <button type="button" class="toggle" @click="sortOpen = !sortOpen">Sort</button>
+        <div v-if="sortOpen" class="panel dropdown">
+          <p>Sort by <strong>date</strong></p>
+          <button type="button" class="inner">Apply</button>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -58,10 +71,21 @@ const vClickOutside = {
   gap: 12px;
 }
 
+.menu {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.dropdown {
+  min-width: 220px;
+}
+
 .row {
   display: flex;
   gap: 8px;
-  align-items: center;
+  align-items: start;
   flex-wrap: wrap;
 }
 
