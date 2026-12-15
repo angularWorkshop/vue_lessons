@@ -5,6 +5,8 @@ import { createDeferredSearch } from './api.js';
 const query = ref('');
 const results = ref([]);
 
+// TODO: answers can come back in any order, and the user can't see that a search is running.
+// Only the latest search may change the screen, including its error.
 async function runSearch() {
   results.value = await createDeferredSearch(query.value);
 }
@@ -13,8 +15,10 @@ async function runSearch() {
 <template>
 <main class="screen">
   <section class="panel stack">
-    <input v-model="query" placeholder="Search" />
-    <button type="button" @click="runSearch">Run</button>
+    <div class="row">
+      <input v-model="query" placeholder="Search" />
+      <button type="button" @click="runSearch">Run</button>
+    </div>
     <ul>
       <li v-for="item in results" :key="item.id">{{ item.title }}</li>
     </ul>

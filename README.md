@@ -1,24 +1,12 @@
-# Защита от устаревших ответов: не позволить старому запросу перетереть новый результат
+# Stale response guard
 
-## Goal
-
-Защитить экран от устаревших ответов, чтобы старый запрос не перетирал новый результат.
-
-## What you are training
-
-- guard against stale async responses
-- track current request identity
-- keep screen state honest
+`src/App.vue` runs a search on `Run`. Answers from `src/api.js` can arrive in any order, and right now an old answer can overwrite a newer one.
 
 ## Task
 
-1. отслеживай идентификатор активного запроса
-2. игнорируй поздний ответ устаревшего поиска
-3. обновляй результаты только из последнего запроса
+1. Only the answer to the latest search changes the results; older answers are ignored, whenever they arrive.
+2. Show `Searching...` while the latest search is pending; an old answer must not hide it.
+3. If the latest search fails, show `Error: <message>`; errors of older searches are ignored.
+4. A new search clears the previous error.
 
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: the preview updates and the tests rerun every time you save a file.
