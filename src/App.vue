@@ -10,6 +10,8 @@ onMounted(() => {
   instance = createWidget(host.value, label.value);
 });
 
+// TODO: pass every new label to the widget and destroy the widget when the screen goes away.
+
 function rename() {
   label.value = 'beta';
 }
@@ -19,8 +21,9 @@ function rename() {
 <main class="screen">
   <section class="panel stack">
     <h1>Widget Bridge</h1>
-    <button type="button" @click="rename">Rename</button>
-    <div ref="host" class="panel"></div>
+    <input v-model="label" class="label-input" placeholder="Label" />
+    <button type="button" class="rename" @click="rename">Rename</button>
+    <div ref="host" class="panel widget"></div>
   </section>
 </main>
 </template>

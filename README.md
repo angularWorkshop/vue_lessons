@@ -1,24 +1,11 @@
-# Интеграция с внешним виджетом: обновлять входные данные и чисто освобождать ресурс
-
-## Goal
-
-Интегрировать внешний imperative widget так, чтобы обновление входных данных и cleanup были частью контракта.
-
-## What you are training
-
-- coordinate Vue state with an external resource
-- update an imperative widget after prop changes
-- cleanup external subscriptions on unmount
+# Widget Bridge: Update and Cleanup
 
 ## Task
 
-1. инициализируй внешний widget в контейнере
-2. обновляй widget, когда меняется label
-3. освобождай ресурс в cleanup при размонтировании
+`src/App.vue` connects a third-party widget from `src/widget-sdk.js`. `createWidget(element, value)` draws `Widget: <value>` into the `.widget` block and returns an object with `update(value)` and `destroy()`. The screen already creates the widget after mounting, but the label input (`.label-input`) and the `Rename` button (`.rename`) change `label` without reaching the widget, and the widget is never destroyed.
 
-## Run locally
+1. Create the widget once, after mounting, with the starting label `alpha`.
+2. Every new label goes to the same widget through `update`; nothing is called when the label stays the same.
+3. Destroy the widget when the screen is removed. Each screen destroys only its own widget.
 
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: the preview updates and the tests rerun every time you save a file.

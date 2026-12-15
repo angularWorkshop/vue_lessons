@@ -1,33 +1,58 @@
-import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import { dirname, resolve } from 'node:path';
-import { describe, expect, it } from 'vitest';
-
-const currentDir = dirname(fileURLToPath(import.meta.url));
-const appPath = resolve(currentDir, '../../src/App.vue');
-
+import { beforeEach, describe, expect, it } from 'vitest';
 import { mount } from '@vue/test-utils';
 import App from '../../src/App.vue';
 import { resetWidgetStats, widgetStats } from '../../src/widget-sdk.js';
 
+beforeEach(() => {
+  resetWidgetStats();
+});
+
 describe('external widget bridge', () => {
-  it('creates the widget and keeps source hooks for update and cleanup', () => {
-    const source = readFileSync(appPath, 'utf8');
-    expect(source).toContain('createWidget');
-    expect(source).toContain('onMounted');
+  it('creates one widget with the starting label', () => {
+    const wrapper = mount(App);
+    expect(widgetStats.createCount).toBe(1);
+    expect(widgetStats.updateCalls).toEqual(['alpha']);
+    expect(wrapper.get('.widget').text()).toBe('Widget: alpha');
   });
 
-  it('updates the widget after label changes', async () => {
-    resetWidgetStats();
+  it('updates the widget after Rename', async () => {
     const wrapper = mount(App);
-    await wrapper.get('button').trigger('click');
-    expect(widgetStats.updateCalls).toContain('beta');
+    await wrapper.get('.rename').trigger('click');
+    expect(widgetStats.updateCalls).toEqual(['alpha', 'beta']);
+    expect(wrapper.get('.widget').text()).toBe('Widget: beta');
+  });
+
+  it('passes every typed label to the same widget', async () => {
+    const wrapper = mount(App);
+    await wrapper.get('.label-input').setValue('gamma');
+    await wrapper.get('.label-input').setValue('delta');
+    expect(widgetStats.createCount).toBe(1);
+    expect(widgetStats.updateCalls).toEqual(['alpha', 'gamma', 'delta']);
+    expect(wrapper.get('.widget').text()).toBe('Widget: delta');
+  });
+
+  it('does not call update when the label stays the same', async () => {
+    const wrapper = mount(App);
+    await wrapper.get('.rename').trigger('click');
+    await wrapper.get('.rename').trigger('click');
+    expect(widgetStats.updateCalls).toEqual(['alpha', 'beta']);
   });
 
   it('destroys the widget on unmount', () => {
-    resetWidgetStats();
     const wrapper = mount(App);
     wrapper.unmount();
     expect(widgetStats.destroyCount).toBe(1);
+  });
+
+  it('gives each screen its own widget and destroys only its own', async () => {
+    const first = mount(App);
+    const second = mount(App);
+    expect(widgetStats.createCount).toBe(2);
+    first.unmount();
+    expect(widgetStats.destroyCount).toBe(1);
+    await second.get('.rename').trigger('click');
+    expect(second.get('.widget').text()).toBe('Widget: beta');
+    second.unmount();
+    expect(widgetStats.destroyCount).toBe(2);
   });
 });
