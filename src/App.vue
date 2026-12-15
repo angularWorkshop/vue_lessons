@@ -1,77 +1,91 @@
 <script setup>
-import { useCatalogFeature } from './features/catalog/useCatalogFeature.js'; const { title, items } = useCatalogFeature();
+import { CartSummary } from './features/cart/index.js';
+import { CatalogView } from './features/catalog/index.js';
 </script>
 
 <template>
-<main class="screen"><section class="panel"><h1>{{ title }}</h1><ul>
-      <li v-for="item in items" :key="item">{{ item }}</li>
-    </ul></section></main>
+  <main class="shop">
+    <header class="shop-header">
+      <h1>Shop</h1>
+      <CartSummary />
+    </header>
+    <CatalogView />
+  </main>
 </template>
 
-<style scoped>
-:global(body) {
+<style>
+body {
   margin: 0;
-}
-
-.screen {
-  min-height: 100vh;
-  padding: 32px;
-  display: grid;
-  gap: 16px;
-  align-content: start;
-  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+  background: #f8fafc;
   color: #0f172a;
   font-family: Arial, sans-serif;
 }
 
-.panel {
-  padding: 18px;
-  border-radius: 18px;
-  background: white;
-  border: 1px solid #dbeafe;
+.shop {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px;
+  display: grid;
+  gap: 16px;
 }
 
-.stack {
+.shop-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.shop-header h1 {
+  margin: 0;
+}
+
+.cart-summary {
+  margin: 0;
+  font-weight: bold;
+}
+
+.catalog {
   display: grid;
   gap: 12px;
 }
 
-.row {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  flex-wrap: wrap;
-}
-
-button,
-input,
-select {
-  font: inherit;
-}
-
-button {
-  border: 0;
-  border-radius: 12px;
-  padding: 10px 14px;
-  background: #2563eb;
-  color: white;
-  cursor: pointer;
-}
-
-button[disabled] {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-input,
-select {
+.search {
   padding: 10px 12px;
   border-radius: 12px;
   border: 1px solid #cbd5e1;
+  font: inherit;
 }
 
-ul {
+.products {
+  list-style: none;
   margin: 0;
-  padding-left: 20px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.product {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: white;
+  border: 1px solid #dbeafe;
+}
+
+.add {
+  border: 0;
+  border-radius: 10px;
+  padding: 8px 12px;
+  background: #2563eb;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+.empty {
+  color: #64748b;
 }
 </style>
