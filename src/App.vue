@@ -9,6 +9,13 @@ const screen = reactive({
 function setMode(mode) {
   screen.mode = mode;
 }
+
+function toggleHelp() {
+  screen.helpVisible = !screen.helpVisible;
+}
+
+// TODO: only the block that matches screen.mode should be on the screen,
+// and the help panel should hide without leaving the page.
 </script>
 
 <template>
@@ -21,15 +28,16 @@ function setMode(mode) {
       <button type="button" @click="setMode('success')">Success</button>
     </div>
 
+    <button type="button" class="help-toggle" @click="toggleHelp">Help</button>
     <aside class="help-panel">Use the buttons to inspect each screen mode.</aside>
 
-    <p v-if="screen.mode === 'loading'">Загрузка...</p>
-    <p v-else-if="screen.mode === 'empty'">Нет заказов</p>
-    <p v-else-if="screen.mode === 'error'">Не удалось загрузить данные</p>
-    <section v-else>
+    <p>Загрузка...</p>
+    <p>Нет заказов</p>
+    <p>Не удалось загрузить данные</p>
+    <section>
       <p>Success</p>
       <ul>
-        <li>{{ screen.orders[0].title }}</li>
+        <li v-for="order in screen.orders" :key="order.id">{{ order.title }}</li>
       </ul>
     </section>
   </section>
@@ -60,6 +68,11 @@ button {
   background: #2563eb;
   color: white;
   font-weight: 700;
+}
+
+.help-toggle {
+  justify-self: start;
+  background: #0f172a;
 }
 
 .help-panel {
