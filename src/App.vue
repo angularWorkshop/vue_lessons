@@ -1,50 +1,77 @@
 <script setup>
-import { ref } from 'vue'; const stage = ref('login'); function enterWorkspace() {}
+import { RouterView, useRouter } from 'vue-router';
+import { useSessionStore } from './stores/session.js';
+
+const session = useSessionStore();
+const router = useRouter();
+
+async function signOut() {
+  session.logout();
+  await router.push('/login');
+}
 </script>
 
 <template>
-<main class="screen"><section class="panel stack"><button type="button" @click="enterWorkspace">Enter workspace</button><p>Stage: {{ stage }}</p></section></main>
+  <div class="shell">
+    <header class="app-header">
+      <h1>Learning platform</h1>
+      <div v-if="session.isSignedIn" class="account">
+        <span class="user">Signed in as {{ session.user.name }}</span>
+        <button type="button" class="logout" @click="signOut">Sign out</button>
+      </div>
+    </header>
+    <main class="page">
+      <RouterView />
+    </main>
+  </div>
 </template>
 
-<style scoped>
-:global(body) {
+<style>
+body {
   margin: 0;
-}
-
-.screen {
-  min-height: 100vh;
-  padding: 32px;
-  display: grid;
-  gap: 16px;
-  align-content: start;
-  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+  background: #f8fafc;
   color: #0f172a;
   font-family: Arial, sans-serif;
 }
 
-.panel {
-  padding: 18px;
+.shell {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 24px;
+  display: grid;
+  gap: 16px;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.page {
+  padding: 20px;
   border-radius: 18px;
   background: white;
   border: 1px solid #dbeafe;
-}
-
-.stack {
   display: grid;
   gap: 12px;
 }
 
-.row {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  flex-wrap: wrap;
-}
-
-button,
-input,
-select {
-  font: inherit;
+.page h2 {
+  margin: 0;
 }
 
 button {
@@ -53,6 +80,7 @@ button {
   padding: 10px 14px;
   background: #2563eb;
   color: white;
+  font: inherit;
   cursor: pointer;
 }
 
@@ -61,15 +89,23 @@ button[disabled] {
   cursor: not-allowed;
 }
 
-input,
-select {
+input {
   padding: 10px 12px;
   border-radius: 12px;
   border: 1px solid #cbd5e1;
+  font: inherit;
 }
 
-ul {
-  margin: 0;
-  padding-left: 20px;
+a {
+  color: #2563eb;
+}
+
+.error {
+  color: #b91c1c;
+}
+
+.hint {
+  color: #64748b;
+  font-size: 14px;
 }
 </style>
