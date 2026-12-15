@@ -1,16 +1,14 @@
 <script setup>
-import { onMounted, reactive, ref } from 'vue';
-import { fetchOperations } from './operations-api.js';
+import { onMounted, ref } from 'vue';
+import { useOperations } from './useOperations.js';
 
+const { state, load } = useOperations();
 const query = ref('');
-const screen = reactive({
-  loading: false,
-  error: null,
-  items: [],
-});
 
-onMounted(async () => {
-  screen.items = await fetchOperations(query.value);
+// TODO: the search is not in the address and typing does nothing yet.
+// Keep the field and the `q` query parameter in sync and reload the queue after a pause in typing.
+onMounted(() => {
+  load(query.value);
 });
 </script>
 
@@ -20,7 +18,7 @@ onMounted(async () => {
     <h1>Operations Queue</h1>
     <input v-model="query" placeholder="Search tasks" />
     <ul>
-      <li v-for="item in screen.items" :key="item.id">{{ item.title }}</li>
+      <li v-for="item in state.items" :key="item.id">{{ item.title }}</li>
     </ul>
   </article>
 </section>
