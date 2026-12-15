@@ -1,18 +1,17 @@
 <script setup>
-import { onMounted, ref } from 'vue';
+import { ref } from 'vue';
 
 const panelRef = ref(null);
 const width = ref(0);
 const status = ref('Observer idle');
 let observer;
 
-onMounted(() => {
-  observer = new ResizeObserver(entries => {
-    width.value = Math.round(entries[0].contentRect.width);
-    status.value = 'Observer active';
-  });
-  observer.observe(panelRef.value);
+// TODO: start observing once the panel is on the page, and stop when the component goes away.
+observer = new ResizeObserver(entries => {
+  width.value = Math.round(entries[0].contentRect.width);
+  status.value = 'Observer active';
 });
+observer.observe(panelRef.value);
 </script>
 
 <template>
