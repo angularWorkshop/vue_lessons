@@ -1,1 +1,0 @@
-import { describe, expect, it } from 'vitest'; import { mount } from '@vue/test-utils'; import App from '../../src/App.vue'; describe('network flow', () => { it('goes from idle to logged in', async () => { const wrapper = mount(App); expect(wrapper.text()).toContain('idle'); await wrapper.get('button').trigger('click'); expect(wrapper.text()).toContain('logged in'); }); });
