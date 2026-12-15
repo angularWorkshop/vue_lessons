@@ -6,25 +6,30 @@ const panel = reactive({
   ...actionPanelSeed,
 });
 
-function handlePrimaryAction() {
-  // TODO
-}
+// TODO: every click on «Запустить» adds one to the counter, the panel becomes active
+// and remembers that the last action was primary.
+function handlePrimaryAction() {}
 
-function handleSecondaryAction() {
-  // TODO
-}
+// TODO: «Проверить» sends the panel to review and remembers the secondary action.
+function handleSecondaryAction() {}
+
+// TODO: «Сбросить» brings status, counter and last action back to the values from actionPanelSeed.
+function resetPanel() {}
+
+// TODO: none of the buttons calls its function yet.
 </script>
 
 <template>
   <section class="action-panel">
     <p>{{ panel.eyebrow }}</p>
     <h1>{{ panel.title }}</h1>
-    <p>������: {{ panel.status }}</p>
-    <p>������: {{ panel.clickCount }}</p>
-    <p>��������� ��������: {{ panel.lastAction }}</p>
+    <p>Статус: {{ panel.status }}</p>
+    <p>Кликов: {{ panel.clickCount }}</p>
+    <p>Последнее действие: {{ panel.lastAction }}</p>
     <div class="actions">
-      <button type="button" @click="handlePrimaryAction">{{ panel.primaryLabel }}</button>
-      <button type="button" @click="handleSecondaryAction">{{ panel.secondaryLabel }}</button>
+      <button type="button">{{ panel.primaryLabel }}</button>
+      <button type="button">{{ panel.secondaryLabel }}</button>
+      <button type="button">{{ panel.resetLabel }}</button>
     </div>
   </section>
 </template>

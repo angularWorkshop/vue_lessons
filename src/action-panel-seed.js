@@ -4,6 +4,7 @@ export const actionPanelSeed = {
   status: 'idle',
   clickCount: 0,
   lastAction: 'none',
-  primaryLabel: '���������',
-  secondaryLabel: '���������',
+  primaryLabel: 'Запустить',
+  secondaryLabel: 'Проверить',
+  resetLabel: 'Сбросить',
 };
