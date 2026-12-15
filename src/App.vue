@@ -15,16 +15,24 @@ function visibleComments() {
     ? board.comments
     : board.comments.filter(comment => comment.status === 'published');
 }
+
+function removeComment(id) {
+  board.comments = board.comments.filter(comment => comment.id !== id);
+}
 </script>
 
 <template>
   <section class="comments-board">
     <h1>Comments</h1>
-    <button type="button" @click="toggleFilter">{{ board.showAll ? 'Показать опубликованные' : 'Показать все' }}</button>
+    <button type="button" class="filter-toggle" @click="toggleFilter">{{ board.showAll ? 'Показать опубликованные' : 'Показать все' }}</button>
     <p>Фильтр: {{ board.showAll ? 'all' : 'published' }}</p>
-    <ul>
-      <li v-for="comment in visibleComments()" :key="comment.id">{{ comment.author }} — {{ comment.text }}</li>
+    <ul v-if="visibleComments().length">
+      <li v-for="comment in visibleComments()" :key="comment.id" class="comment">
+        <span class="comment-text">{{ comment.author }} — {{ comment.text }}</span>
+        <button type="button" class="remove" @click="removeComment(comment.id)">Удалить</button>
+      </li>
     </ul>
+    <p v-else class="empty">Комментариев нет</p>
   </section>
 </template>
 
@@ -48,5 +56,28 @@ button {
   background: #65a30d;
   color: white;
   font-weight: 700;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.comment {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: white;
+}
+
+.remove {
+  padding: 6px 10px;
+  background: #3f6212;
 }
 </style>

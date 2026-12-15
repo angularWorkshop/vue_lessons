@@ -1,24 +1,11 @@
-# Comments List Keys
-
-## Goal
-
-Render a filtered list with stable identities.
-
-## What you are training
-
-- render list rows through v-for
-- use a real id as the key
-- read filtered collections without losing identity
+# Topic 5.3 - Comments List Keys
 
 ## Task
 
-1. Render the visible comments through v-for.
-2. Use comment.id as the key.
-3. Make the toggle button show all comments.
+The comments board in `src/App.vue` has a `board` state, a filter button `.filter-toggle`, a ready `visibleComments()` function and a ready `removeComment(id)` function. The list shows only the first comment, and `Комментариев нет` is always on the screen.
 
-## Run locally
+1. Render one `li.comment` row for every comment from `visibleComments()` with `v-for`, keyed by `comment.id`. Each row shows `author — text` in `.comment-text`.
+2. The `.remove` button (`Удалить`) in a row removes that comment.
+3. When no comments are visible, the list is not in the page and only `.empty` (`Комментариев нет`) is shown.
 
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: the preview updates and the tests rerun every time you save a file.
