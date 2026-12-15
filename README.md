@@ -1,24 +1,11 @@
 # Resize Observer Lifecycle
 
-## Goal
-
-Treat a ResizeObserver as a resource that must be connected and released symmetrically.
-
-## What you are training
-
-- attach a resource in onMounted
-- release the resource in onUnmounted
-- render observer-driven state in the template
-
 ## Task
 
-1. Create the ResizeObserver on mount.
-2. Observe the panel element and render the measured width.
-3. Disconnect the observer on unmount.
+`src/App.vue` measures the width of the `.observer-screen` panel with a `ResizeObserver` and shows `Width: …` and `Status: …`. Right now the observer is created and started while the component is still being set up, before the panel exists, and it is never stopped.
 
-## Run locally
+1. Create the observer and start observing the panel in `onMounted`.
+2. Each measurement shows the width rounded to a whole number and sets the status to `Observer active`. Before the first measurement the screen shows `Width: 0` and `Status: Observer idle`.
+3. Disconnect the observer in `onUnmounted`. Every mounted panel has its own observer and frees only that one.
 
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: the preview updates and the tests rerun every time you save a file.
