@@ -1,18 +1,22 @@
-import { createMemoryHistory, createRouter } from 'vue-router';
-import LayoutView from './LayoutView.vue';
-import ChildOne from './ChildOne.vue';
-import ChildTwo from './ChildTwo.vue';
+import { createRouter, createWebHistory } from 'vue-router';
+import ReportsLayout from './ReportsLayout.vue';
+import SummaryPage from './SummaryPage.vue';
+import DetailPage from './DetailPage.vue';
+import NotFoundPage from './NotFoundPage.vue';
 
 export const router = createRouter({
-  history: createMemoryHistory(),
+  history: createWebHistory(),
   routes: [
+    { path: '/', redirect: '/reports' },
     {
       path: '/reports',
-      component: LayoutView,
+      component: ReportsLayout,
       children: [
-        { path: '', component: ChildOne },
-        { path: 'detail', component: ChildTwo },
+        { path: '', component: SummaryPage },
+        { path: 'summary', redirect: '/reports' },
+        { path: 'detail', component: DetailPage },
       ],
     },
+    { path: '/:pathMatch(.*)*', component: NotFoundPage },
   ],
 });
