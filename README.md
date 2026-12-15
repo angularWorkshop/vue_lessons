@@ -1,24 +1,11 @@
-# Fix a Self-Updating Watcher
-
-## Goal
-
-Stop rewriting the same query source inside its own watcher.
-
-## What you are training
-
-- spot a watcher that rewrites the source field
-- move normalization into computed
-- keep side effects separate from source state
+# Fix a Self-Updating Watch
 
 ## Task
 
-1. Remove the self-updating watcher pattern.
-2. Add a computed normalized query.
-3. Update document.title from the normalized value without rewriting the input field.
+`src/App.vue` has a `Query` input bound to `query`. A `watch` on `query` writes the trimmed text back into `query`, sets `syncStatus` and `document.title`. Because the watcher rewrites its own source, the input loses spaces while you type, and every keystroke reruns the side effect.
 
-## Run locally
+1. Keep `query` exactly as typed. Derive the trimmed text and the status (`ready` / `idle`) with `computed`.
+2. Show `Normalized: <trimmed>` and `Status: <status>`.
+3. Keep one `watch` for `document.title`: `Search: <trimmed>`, or `Search` when the trimmed text is empty. It runs right away and only when the trimmed text changes.
 
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: the preview updates and the tests rerun every time you save a file.
