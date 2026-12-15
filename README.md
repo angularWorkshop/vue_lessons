@@ -1,24 +1,11 @@
-# Фокус после рендера: использовать template ref и nextTick без гонки с DOM
-
-## Goal
-
-Показать, что nextTick нужен тогда, когда после смены state нам важно дождаться уже обновлённого DOM.
-
-## What you are training
-
-- work with template refs carefully
-- wait for DOM update with nextTick
-- avoid race conditions around focus
+# Search Focus with nextTick
 
 ## Task
 
-1. сначала открой панель поисковой строки
-2. после рендера сфокусируй input через nextTick
-3. не пытайся фокусировать DOM-узел раньше, чем он появился
+`src/App.vue` has two places where the cursor should jump into a field that has just appeared. The `Open search` button (`.open`) shows the search input (`.search`), and `Add tag` (`.add-tag`) adds a new tag input (`.tag`) to the list. Right now the fields appear, but the cursor stays where it was.
 
-## Run locally
+1. After `Open search`, the search input is focused.
+2. `Escape` in the search input hides it and gives the focus back to `Open search`. Opening it again focuses the input again.
+3. `Add tag` adds an empty tag input at the end of the list and focuses it. The existing tags keep their values.
 
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: the preview updates and the tests rerun every time you save a file.

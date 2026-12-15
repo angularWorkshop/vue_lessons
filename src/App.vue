@@ -3,11 +3,25 @@ import { nextTick, ref } from 'vue';
 
 const isOpen = ref(false);
 const searchInput = ref(null);
+const openButton = ref(null);
+const tags = ref(['vue']);
+const tagInputs = ref([]);
 
 async function openSearch() {
   isOpen.value = true;
   await nextTick();
   searchInput.value?.focus();
+}
+
+function closeSearch() {
+  isOpen.value = false;
+  openButton.value?.focus();
+}
+
+async function addTag() {
+  tags.value.push('');
+  await nextTick();
+  tagInputs.value[tagInputs.value.length - 1]?.focus();
 }
 </script>
 
@@ -15,8 +29,23 @@ async function openSearch() {
 <main class="screen">
   <section class="panel stack">
     <h1>Search Focus</h1>
-    <button type="button" @click="openSearch">Open search</button>
-    <input v-if="isOpen" ref="searchInput" placeholder="Search courses" />
+    <button ref="openButton" type="button" class="open" @click="openSearch">Open search</button>
+    <input
+      v-if="isOpen"
+      ref="searchInput"
+      class="search"
+      placeholder="Search courses"
+      @keydown.esc="closeSearch"
+    />
+  </section>
+  <section class="panel stack">
+    <h2>Tags</h2>
+    <ul class="stack">
+      <li v-for="(tag, index) in tags" :key="index">
+        <input ref="tagInputs" v-model="tags[index]" class="tag" placeholder="Tag" />
+      </li>
+    </ul>
+    <button type="button" class="add-tag" @click="addTag">Add tag</button>
   </section>
 </main>
 </template>
