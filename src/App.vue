@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted, ref } from 'vue';
+import { onMounted, onUnmounted, ref } from 'vue';
 
 const ticks = ref(0);
 const viewport = ref('narrow');
@@ -14,8 +14,12 @@ onMounted(() => {
     ticks.value += 1;
   }, 1000);
 
-  window.addEventListener('resize', handleResize);
+  window.addEventListener('resize', () => handleResize());
   handleResize();
+});
+
+onUnmounted(() => {
+  window.removeEventListener('resize', () => handleResize());
 });
 </script>
 
