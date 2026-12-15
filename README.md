@@ -1,24 +1,13 @@
-# Несколько store в одном admin-flow: согласовать выбранную сущность, фильтр и права
+# Several stores in one admin screen
 
-## Goal
-
-Сделать глобальное состояние явным и читаемым через Pinia, а не через случайные копии данных по компонентам.
-
-## What you are training
-
-- Pinia stores as explicit contracts
-- state + getters + actions
-- test how UI reacts to store changes
+`src/App.vue` uses three stores: filters, selection and permissions. Editing is allowed only for a selected item in advanced mode.
 
 ## Task
 
-1. держи состояние в store, а не в случайных локальных копиях
-2. используй getter или action там, где есть производное поведение
-3. сделай так, чтобы экран честно читал store-состояние
+In `src/stores/permissions-store.js`:
 
-## Run locally
+1. Getter `canEdit`: computed from `useFiltersStore()` and `useSelectionStore()` — an item is selected and the level is `advanced`. No separate flag in state.
+2. Getter `reason`: `Select an item first`, `Switch to advanced mode` or `Ready to edit`.
+3. Action `tryEdit()`: returns `true` when editing is allowed; otherwise adds 1 to `deniedAttempts` and returns `false`.
 
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: the preview updates and the tests rerun every time you save a file.

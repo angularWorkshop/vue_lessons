@@ -1,15 +1,43 @@
 <script setup>
-import { createPinia, setActivePinia } from 'pinia';
-setActivePinia(createPinia());
-
+import { ref } from 'vue';
 import { useFiltersStore } from './stores/filters-store.js';
-import { useSelectionStore } from './stores/selection-store.js';
 import { usePermissionsStore } from './stores/permissions-store.js';
-const filters = useFiltersStore(); const selection = useSelectionStore(); const permissions = usePermissionsStore();
+import { useSelectionStore } from './stores/selection-store.js';
+
+const filters = useFiltersStore();
+const selection = useSelectionStore();
+const permissions = usePermissionsStore();
+
+const items = ['item-1', 'item-2'];
+const message = ref('');
+
+function edit() {
+  message.value = permissions.tryEdit() ? `Editing ${selection.selectedId}` : 'Not allowed';
+}
 </script>
 
 <template>
-<main class="screen"><section class="panel stack"><button type="button" @click="filters.setLevel('advanced')">Advanced</button><button type="button" @click="selection.select('item-1')">Select item-1</button><p>{{ filters.level }} / {{ selection.selectedId || 'none' }} / {{ permissions.canEdit ? 'can edit' : 'read only' }}</p></section></main>
+<main class="screen">
+  <section class="panel stack">
+    <h1>Admin</h1>
+    <div class="row">
+      <button type="button" class="level" @click="filters.setLevel('all')">All</button>
+      <button type="button" class="level" @click="filters.setLevel('advanced')">Advanced</button>
+    </div>
+    <div class="row">
+      <button v-for="id in items" :key="id" type="button" class="item" @click="selection.select(id)">
+        Select {{ id }}
+      </button>
+      <button type="button" class="clear" @click="selection.clear()">Clear selection</button>
+    </div>
+    <p class="status">
+      {{ filters.level }} / {{ selection.selectedId || 'none' }} / {{ permissions.canEdit ? 'can edit' : 'read only' }}
+    </p>
+    <p class="reason">{{ permissions.reason }}</p>
+    <button type="button" class="edit" :disabled="!permissions.canEdit" @click="edit">Edit</button>
+    <p v-if="message" class="message">{{ message }}</p>
+  </section>
+</main>
 </template>
 
 <style scoped>
