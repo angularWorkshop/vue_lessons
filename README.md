@@ -1,24 +1,11 @@
-# Reorder List Identity
-
-## Goal
-
-Keep item identity stable while the list order changes.
-
-## What you are training
-
-- connect a reorder action to the template
-- use task.id as a stable key
-- see how order changes without losing identity
+# Topic 5.4 - Reorder List Identity
 
 ## Task
 
-1. Connect the reorder button.
-2. Render the list through v-for with task.id as the key.
-3. Show the new order after the click.
+The priority board in `src/App.vue` renders `board.tasks` as `li.task` rows: a `.position` number, a `.title`, a `.note` input and `Up` / `Down` buttons. `moveLastToFirst`, `moveUp(id)` and `moveDown(id)` are ready, but no button calls them, and the rows are keyed by index, so a typed note stays in place when the tasks move.
 
-## Run locally
+1. Key the rows by `task.id`: a note typed in a row travels with its task after any reorder.
+2. `.move-last` (`Move last to first`) calls `moveLastToFirst`; `.up` and `.down` call `moveUp` and `moveDown` with the row's `task.id`.
+3. `.up` is disabled in the first row, `.down` is disabled in the last row, and this follows the current order.
 
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: the preview updates and the tests rerun every time you save a file.
