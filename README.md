@@ -1,24 +1,11 @@
-# Theme context для вложенного дерева: передать режим и accent без prop drilling
-
-## Goal
-
-РџРµСЂРµРґР°С‚СЊ СЂРµР¶РёРј РёРЅС‚РµСЂС„РµР№СЃР° РІ РіР»СѓР±РѕРєРёР№ РґРѕС‡РµСЂРЅРёР№ Р±Р»РѕРє С‡РµСЂРµР· provide/inject Р±РµР· prop drilling.
-
-## What you are training
-
-- provide/inject as explicit context
-- keep a deep child synced with theme state
-- avoid prop drilling for purely vertical dependency
+# Theme Context with provide/inject
 
 ## Task
 
-1. РїРѕРґРЅРёРјРё mode Рё accent РІ РѕРґРёРЅ РєРѕРЅС‚РµРєСЃС‚
-2. РїРµСЂРµРґР°Р№ РєРѕРЅС‚РµРєСЃС‚ С‡РµСЂРµР· provide/inject РґРѕ РіР»СѓР±РѕРєРѕР№ РєР°СЂС‚РѕС‡РєРё
-3. СЃРґРµР»Р°Р№ С‚Р°Рє, С‡С‚РѕР±С‹ РїРµСЂРµРєР»СЋС‡РµРЅРёРµ С‚РµРјС‹ СЃСЂР°Р·Сѓ РѕС‚СЂР°Р¶Р°Р»РѕСЃСЊ РІ badge
+`src/App.vue` keeps the screen theme in `themeState` (`mode`, `accent`) and has a `Toggle theme` button. The theme is shown by `ThemeBadge` (`src/components/ThemeBadge.vue`), which sits inside `ThemePanel` (`src/components/ThemePanel.vue`). Right now the badge shows a fixed theme and never changes.
 
-## Run locally
+1. `App.vue` provides `themeState` under the `'theme-context'` key. `ThemePanel` stays without props.
+2. `toggleTheme` switches `light` ↔ `dark`; dark mode uses the `amber` accent, light mode uses `sky`.
+3. `ThemeBadge` injects the theme, shows `Theme: <mode> / <accent>` and gets the mode as a class next to `badge`. Outside any screen it uses `light` / `sky` as the default, without warnings.
 
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: the preview updates and the tests rerun every time you save a file.
