@@ -1,23 +1,34 @@
 <script setup>
-import { ref } from 'vue';
+import { onBeforeUnmount, ref, watch } from 'vue';
 import { searchLessons } from './api.js';
+
+const DELAY_MS = 300;
 
 const query = ref('');
 const results = ref([]);
 let timeoutId = null;
 
-function onInput() {
+watch(query, (value) => {
   clearTimeout(timeoutId);
+  const text = value.trim();
+  if (text === '') {
+    results.value = [];
+    return;
+  }
   timeoutId = setTimeout(async () => {
-    results.value = await searchLessons(query.value);
-  }, 300);
-}
+    results.value = await searchLessons(text);
+  }, DELAY_MS);
+});
+
+onBeforeUnmount(() => {
+  clearTimeout(timeoutId);
+});
 </script>
 
 <template>
 <main class="screen">
   <section class="panel stack">
-    <input v-model="query" @input="onInput" placeholder="Search" />
+    <input v-model="query" placeholder="Search" />
     <ul>
       <li v-for="item in results" :key="item.id">{{ item.title }}</li>
     </ul>
