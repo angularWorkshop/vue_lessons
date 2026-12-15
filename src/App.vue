@@ -1,13 +1,39 @@
 <script setup>
-import { createPinia, setActivePinia } from 'pinia';
-setActivePinia(createPinia());
+import { ref } from 'vue';
+import PreviewCard from './components/PreviewCard.vue';
+import SettingsPanel from './components/SettingsPanel.vue';
 
-import { usePreferencesStore } from './stores/preferences-store.js';
-const prefs = usePreferencesStore();
+const theme = ref('light');
+const density = ref('comfortable');
+
+function toggleTheme() {
+  theme.value = theme.value === 'light' ? 'dark' : 'light';
+}
+
+function setDensity(value) {
+  density.value = value;
+}
+
+function reset() {
+  theme.value = 'light';
+  density.value = 'comfortable';
+}
 </script>
 
 <template>
-<main class="screen"><section :class="['panel', prefs.previewClass || prefs.theme]" class="stack"><h1>Preferences</h1><button type="button" @click="prefs.toggleTheme()">Toggle theme</button><p>{{ prefs.theme }} / {{ prefs.density }}</p></section></main>
+<main class="screen">
+  <section class="panel stack" :class="[`theme-${theme}`, `density-${density}`]">
+    <h1>Preferences</h1>
+    <SettingsPanel
+      :theme="theme"
+      :density="density"
+      @toggle-theme="toggleTheme"
+      @set-density="setDensity"
+      @reset="reset"
+    />
+    <PreviewCard :theme="theme" :density="density" />
+  </section>
+</main>
 </template>
 
 <style scoped>
@@ -75,5 +101,20 @@ select {
 ul {
   margin: 0;
   padding-left: 20px;
+}
+
+.theme-dark {
+  background: #0f172a;
+  color: #f8fafc;
+  border-color: #334155;
+}
+
+.density-compact {
+  gap: 6px;
+  padding: 10px;
+}
+
+button[aria-pressed="true"] {
+  background: #1e3a8a;
 }
 </style>
