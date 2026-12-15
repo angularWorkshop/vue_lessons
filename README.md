@@ -1,24 +1,8 @@
-# Тесты на emits, slots и fallback-ветки: покрыть публичный контракт компонента
+# Tests for emits, slots and fallbacks
 
-## Goal
+`src/ItemCard.vue` shows an item with a default slot (fallback: the title), an `actions` slot (fallback: a `Remove` button) and emits `remove` with the item id. With `confirm`, it asks `Sure?` first. The code works. Your job is the tests.
 
-Научиться закреплять контракт компонента или flow через тест, а не только глазами в браузере.
+1. Write at least 4 tests in `tests/unit/item-card.test.js`, all green on the real code.
+2. `tests/check/mutants.test.js` runs them against every broken copy in `tests/mutants/` (wrong event payload, no title fallback, confirmation skipped). Each copy must make at least one of your tests fail. Do not edit `tests/check/` or `tests/mutants/`.
 
-## What you are training
-
-- Vitest + Vue Test Utils
-- public contract testing
-- reproduce bug or flow through tests
-
-## Task
-
-1. сделай тесты говорящими
-2. проверяй публичное поведение, а не внутренности без нужды
-3. оставь зелёный результат после исправления
-
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: the preview updates and the tests rerun every time you save a file.

@@ -1,9 +1,42 @@
 <script setup>
-import { ref } from 'vue'; import ActionCard from './ActionCard.vue'; const removed = ref(false);
+import { ref } from 'vue';
+import ItemCard from './ItemCard.vue';
+
+const items = ref([
+  { id: 'a1', title: 'Old invoices', tag: 'finance' },
+  { id: 'a2', title: 'Test accounts' },
+  { id: 'a3', title: 'Draft posts' },
+]);
+const archived = ref([]);
+
+function remove(id) {
+  items.value = items.value.filter((item) => item.id !== id);
+}
+
+function archive(item) {
+  archived.value.push(item.title);
+  remove(item.id);
+}
 </script>
 
 <template>
-<main class="screen"><ActionCard @remove="removed=true">Delete row</ActionCard><p>{{ removed ? 'removed' : 'idle' }}</p></main>
+  <main class="screen">
+    <h1>Cleanup</h1>
+    <template v-for="item in items" :key="item.id">
+      <ItemCard v-if="item.id === 'a1'" :item="item" @remove="remove">
+        <template #default="{ item: card }">
+          <strong>{{ card.title }}</strong> <small class="tag">{{ card.tag }}</small>
+        </template>
+      </ItemCard>
+      <ItemCard v-else-if="item.id === 'a2'" :item="item" confirm @remove="remove" />
+      <ItemCard v-else :item="item" @remove="remove">
+        <template #actions>
+          <button class="archive" type="button" @click="archive(item)">Archive</button>
+        </template>
+      </ItemCard>
+    </template>
+    <p v-if="archived.length" class="archived">Archived: {{ archived.join(', ') }}</p>
+  </main>
 </template>
 
 <style scoped>
