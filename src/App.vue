@@ -13,23 +13,23 @@ const settingsForm = reactive({
 
 <template>
   <form class="settings-form">
-    <h1>Workspace Settings</h1>
+    <h1>Настройки</h1>
     <label>
       <input type="checkbox" />
-      Notifications enabled
+      Уведомления включены
     </label>
     <fieldset>
-      <legend>Channels</legend>
+      <legend>Каналы</legend>
       <label><input type="checkbox" value="email" /> Email</label>
       <label><input type="checkbox" value="push" /> Push</label>
     </fieldset>
     <fieldset>
-      <legend>Layout</legend>
-      <label><input type="radio" value="compact" /> Compact</label>
-      <label><input type="radio" value="comfortable" /> Comfortable</label>
+      <legend>Вид</legend>
+      <label><input type="radio" value="compact" /> Компактный</label>
+      <label><input type="radio" value="comfortable" /> Свободный</label>
     </fieldset>
     <label>
-      Language
+      Язык
       <select>
         <option value="ru">Русский</option>
         <option value="en">English</option>
