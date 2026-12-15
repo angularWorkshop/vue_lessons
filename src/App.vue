@@ -1,25 +1,36 @@
 <script setup>
 import { profileFormSeed } from './profile-form-seed.js';
 
-const name = profileFormSeed.name;
-const email = profileFormSeed.email;
-const track = profileFormSeed.track;
-const agreementAccepted = profileFormSeed.agreementAccepted;
-const status = profileFormSeed.status;
-const submitLabel = profileFormSeed.submitLabel;
+// TODO: the values are scattered and the screen does not follow the buttons.
+// Collect them into one reactive profileForm object with the groups fields, agreement, meta and ui.
+let name = profileFormSeed.name;
+let email = profileFormSeed.email;
+let track = profileFormSeed.track;
+let agreementAccepted = profileFormSeed.agreementAccepted;
+let status = profileFormSeed.status;
+let submitLabel = profileFormSeed.submitLabel;
 
-// TODO: replace scattered values with one reactive profileForm object.
+function toggleAgreement() {
+  agreementAccepted = !agreementAccepted;
+}
+
+function submit() {
+  if (agreementAccepted) {
+    status = 'submitted';
+  }
+}
 </script>
 
 <template>
   <section class="profile-form">
-    <p class="eyebrow">TODO profile</p>
-    <h1>TODO name</h1>
-    <p>TODO email</p>
-    <p>TODO track</p>
-    <p>TODO status</p>
-    <p>TODO agreement</p>
-    <button type="button">TODO action</button>
+    <p class="eyebrow">Student Profile Draft</p>
+    <h1>{{ name }}</h1>
+    <p>{{ email }}</p>
+    <p>Трек: {{ track }}</p>
+    <p>Статус: {{ status }}</p>
+    <p>Согласие: {{ agreementAccepted ? 'подтверждено' : 'не подтверждено' }}</p>
+    <button type="button" class="secondary" @click="toggleAgreement">Сменить согласие</button>
+    <button type="button" @click="submit">{{ submitLabel }}</button>
   </section>
 </template>
 
@@ -64,5 +75,11 @@ button {
   background: #2563eb;
   color: #fff;
   font-weight: 700;
+}
+
+.secondary {
+  background: #ffffff;
+  color: #2563eb;
+  border: 1px solid #2563eb;
 }
 </style>
