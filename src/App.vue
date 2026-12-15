@@ -29,9 +29,9 @@ function submitForm() {
 
 <template>
   <form class="registration-form" @submit.prevent="submitForm">
-    <h1>Registration Flow</h1>
+    <h1>Регистрация</h1>
     <label>
-      Name
+      Имя
       <input v-model.trim="form.fields.name" type="text" />
     </label>
     <label>
@@ -40,11 +40,11 @@ function submitForm() {
     </label>
     <label>
       <input v-model="form.agreementAccepted" type="checkbox" />
-      Agreement accepted
+      Согласен с условиями
     </label>
     <p>Имя: {{ form.fields.name }}</p>
     <p>Email: {{ form.fields.email }}</p>
-    <p>Согласие: {{ form.agreementAccepted ? 'Да' : 'Нет' }}</p>
+    <p>Согласие: {{ form.agreementAccepted ? 'да' : 'нет' }}</p>
     <p>Статус: {{ form.submitStatus }}</p>
     <p>{{ form.resultMessage }}</p>
     <button type="submit">Отправить</button>
