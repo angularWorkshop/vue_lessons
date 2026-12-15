@@ -1,24 +1,11 @@
-# Viewport-директива с cleanup: подсветить карточку при входе в экран и корректно снять observer
-
-## Goal
-
-Сделать директиву, которая работает с observer-подобным ресурсом и не забывает про cleanup.
-
-## What you are training
-
-- custom directives for DOM mechanics
-- attach and cleanup observer resources
-- reflect viewport events in state
+# Viewport Directive with Cleanup
 
 ## Task
 
-1. создай директиву, которая регистрирует observer на mount
-2. обновляй activeId при входе карточки в viewport
-3. корректно отключай observer при unmount
+`src/App.vue` shows four tall cards (`article` with `data-id` from `card-1` to `card-4`) and a status line `Active: <id>` (`Active: none` at the start). The card with that id gets the `active` class. The template already puts `v-viewport` on every card with a function that marks it active, but the `vViewport` directive object is empty.
 
-## Run locally
+1. Give every element with the directive its own `IntersectionObserver` that watches only that element.
+2. When the element enters the viewport (`isIntersecting` is `true`), call the function passed to the directive. Reports without an intersection change nothing.
+3. Disconnect the observer when the element is removed.
 
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: the preview updates and the tests rerun every time you save a file.
