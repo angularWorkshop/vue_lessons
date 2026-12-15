@@ -1,8 +1,11 @@
-<script setup lang="ts">
-import { parseUserId } from './route-types';
-const userId = parseUserId('42');
-</script>
-<template><main class="screen"><p>User {{ userId }}</p></main></template>
+<template>
+  <main class="screen">
+    <section class="panel stack">
+      <RouterView />
+    </section>
+  </main>
+</template>
+
 <style scoped>:global(body) {
   margin: 0;
 }
