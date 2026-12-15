@@ -5,6 +5,19 @@ import { statusCardSeed } from './status-card-seed.js';
 const card = reactive({
   ...statusCardSeed,
 });
+
+function markChecked() {
+  card.status = 'ok';
+  card.statusLabel = 'Привязки проверены';
+}
+
+function togglePinned() {
+  card.isPinned = !card.isPinned;
+}
+
+function toggleCompact() {
+  card.isCompact = !card.isCompact;
+}
 </script>
 
 <template>
@@ -21,6 +34,11 @@ const card = reactive({
     <p class="eyebrow">{{ card.statusLabel }}</p>
     <h1>{{ card.title }}</h1>
     <p>Состояние: {{ card.status }}</p>
+    <div class="actions">
+      <button type="button" @click="markChecked">Отметить проверенным</button>
+      <button type="button" :aria-pressed="card.isPinned" @click="togglePinned">Закрепить</button>
+      <button type="button" :aria-pressed="card.isCompact" @click="toggleCompact">Компактный вид</button>
+    </div>
   </section>
 </template>
 
@@ -69,5 +87,26 @@ h1 {
 
 p {
   font-size: 18px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+button {
+  padding: 10px 16px;
+  border: 1px solid #ea580c;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #7c2d12;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+button[aria-pressed="true"] {
+  background: #ea580c;
+  color: #ffffff;
 }
 </style>
