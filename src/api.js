@@ -1,10 +1,18 @@
 export let mode = 'success';
+let latency = 0;
 
 export function setMode(nextMode) {
   mode = nextMode;
 }
 
+export function setLatency(ms) {
+  latency = ms;
+}
+
 export async function fetchLessons() {
+  if (latency > 0) {
+    await new Promise((resolve) => setTimeout(resolve, latency));
+  }
   if (mode === 'error') {
     throw new Error('network');
   }

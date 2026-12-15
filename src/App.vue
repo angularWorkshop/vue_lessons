@@ -8,6 +8,8 @@ const screen = reactive({
   items: [],
 });
 
+// TODO: the screen is blank while the request is pending, after a failure and for an empty list.
+// Give every state its own message and let the user try again after an error.
 onMounted(async () => {
   screen.items = await fetchLessons();
 });
