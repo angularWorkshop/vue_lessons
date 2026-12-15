@@ -1,13 +1,46 @@
 <script setup>
-import { computed, defineComponent, KeepAlive, ref } from 'vue';
-const active = ref('notes'); const draft = ref('draft');
-const NotesPanel = defineComponent({ setup() { return { draft }; }, template: '<section><input v-model="draft" /></section>' });
-const SummaryPanel = defineComponent({ template: '<section>Summary panel</section>' });
-const currentView = computed(() => active.value === 'notes' ? NotesPanel : SummaryPanel);
+import { computed, ref } from 'vue';
+import NotesPanel from './panels/NotesPanel.vue';
+import ChecklistPanel from './panels/ChecklistPanel.vue';
+import SummaryPanel from './panels/SummaryPanel.vue';
+
+const tabs = [
+  { id: 'notes', label: 'Notes' },
+  { id: 'checklist', label: 'Checklist' },
+  { id: 'summary', label: 'Summary' },
+];
+
+const panels = {
+  notes: NotesPanel,
+  checklist: ChecklistPanel,
+  summary: SummaryPanel,
+};
+
+const active = ref('notes');
+const currentPanel = computed(() => panels[active.value]);
 </script>
 
 <template>
-<main class="screen"><button type="button" @click="active='notes'">Notes</button><button type="button" @click="active='summary'">Summary</button><KeepAlive><component :is="currentView" /></KeepAlive></main>
+  <main class="screen">
+    <nav class="row" role="tablist">
+      <button
+        v-for="tab in tabs"
+        :key="tab.id"
+        class="tab"
+        :class="{ active: tab.id === active }"
+        type="button"
+        role="tab"
+        :aria-selected="tab.id === active ? 'true' : 'false'"
+        @click="active = tab.id"
+      >
+        {{ tab.label }}
+      </button>
+    </nav>
+
+    <KeepAlive :include="['NotesPanel', 'ChecklistPanel']">
+      <component :is="currentPanel" />
+    </KeepAlive>
+  </main>
 </template>
 
 <style scoped>
@@ -58,6 +91,10 @@ button {
   background: #2563eb;
   color: white;
   cursor: pointer;
+}
+
+.tab.active {
+  background: #0f172a;
 }
 
 button[disabled] {
