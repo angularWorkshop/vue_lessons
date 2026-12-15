@@ -1,24 +1,12 @@
 # Topic 1.1 - Repair the Starter
 
-## Goal
-
-This exercise teaches the student to read the Vue entry point calmly and repair a broken starter before writing any new features.
-
-## What you are training
-
-- recognize the role of App.vue as the root component
-- restore the import and mount flow in main.js
-- replace placeholders in the first root screen with real bindings
-
 ## Task
 
-1. Fix src/main.js so the app imports App and mounts into #app.
-2. Use the repair-screen data module inside App.vue.
-3. Render the product label, title, project status, owner, note, and CTA button.
+The project is broken: the preview is empty and the terminal is red. The template in `src/App.vue` is already written, and the data lives in `src/repair-screen.js`.
 
-## Run locally
+1. In `src/main.js`, fix the import of the root component from `src/App.vue` and mount the app into the `<div id="app">` from `index.html`.
+2. In `src/App.vue`, make `repairScreen` available in the template and fix the field that `.eyebrow` reads: it must show `productLabel`.
+3. The screen shows `EduTec Vue`, `Starter Recovery`, `Статус проекта: repaired`, `Владелец: Denis`, the note and one button `Проверить старт`, with no Vue warnings.
+4. Do not change `src/repair-screen.js` and do not type the texts by hand.
 
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: the preview updates and the tests rerun every time you save a file.

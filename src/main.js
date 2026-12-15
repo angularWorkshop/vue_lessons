@@ -1,5 +1,5 @@
 import { createApp } from 'vue';
-import WorkspaceApp from './App.vue';
+import App from './App';
 
-// TODO: the root component must be imported as App and mounted into #app.
-createApp(WorkspaceApp).mount('#root');
+// The screen should appear inside <div id="app">. Something on the way from index.html to App.vue is broken.
+createApp(App).mount('#root');

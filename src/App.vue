@@ -1,15 +1,15 @@
-<script setup>
+<script>
 import { repairScreen } from './repair-screen.js';
 </script>
 
 <template>
   <main class="repair-screen">
-    <p class="eyebrow">TODO label</p>
-    <h1>TODO title</h1>
-    <p>TODO status</p>
-    <p>TODO owner</p>
-    <p>TODO note</p>
-    <button type="button">TODO action</button>
+    <p class="eyebrow">{{ repairScreen.label }}</p>
+    <h1>{{ repairScreen.title }}</h1>
+    <p>Статус проекта: {{ repairScreen.status }}</p>
+    <p>Владелец: {{ repairScreen.owner }}</p>
+    <p>{{ repairScreen.note }}</p>
+    <button type="button">{{ repairScreen.ctaLabel }}</button>
   </main>
 </template>
 
