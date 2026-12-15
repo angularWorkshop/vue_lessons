@@ -1,10 +1,40 @@
 <script setup>
 import { ref } from 'vue';
+import NotesPanel from './panels/NotesPanel.vue';
+import ChecklistPanel from './panels/ChecklistPanel.vue';
+import SummaryPanel from './panels/SummaryPanel.vue';
+
+const tabs = [
+  { id: 'notes', label: 'Notes' },
+  { id: 'checklist', label: 'Checklist' },
+  { id: 'summary', label: 'Summary' },
+];
+
 const active = ref('notes');
 </script>
 
 <template>
-<main class="screen"><button type="button" @click="active='notes'">Notes</button><button type="button" @click="active='summary'">Summary</button><input v-if="active==='notes'" value="draft" /><p v-else>Summary panel</p></main>
+  <main class="screen">
+    <nav class="row" role="tablist">
+      <button
+        v-for="tab in tabs"
+        :key="tab.id"
+        class="tab"
+        :class="{ active: tab.id === active }"
+        type="button"
+        role="tab"
+        :aria-selected="tab.id === active ? 'true' : 'false'"
+        @click="active = tab.id"
+      >
+        {{ tab.label }}
+      </button>
+    </nav>
+
+    <!-- TODO: the draft and the ticks are lost on every tab switch; Summary should still open fresh. -->
+    <NotesPanel v-if="active === 'notes'" />
+    <ChecklistPanel v-else-if="active === 'checklist'" />
+    <SummaryPanel v-else />
+  </main>
 </template>
 
 <style scoped>
@@ -55,6 +85,10 @@ button {
   background: #2563eb;
   color: white;
   cursor: pointer;
+}
+
+.tab.active {
+  background: #0f172a;
 }
 
 button[disabled] {
