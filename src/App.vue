@@ -1,17 +1,21 @@
 <script setup>
-import { createPinia, setActivePinia } from 'pinia';
-setActivePinia(createPinia());
-
-import { watch } from 'vue';
 import { useAuthStore } from './stores/auth-store.js';
 import { usePermissionsStore } from './stores/permissions-store.js';
-const auth = useAuthStore(); const permissions = usePermissionsStore();
-watch(() => auth.role, role => permissions.syncRole(role), { immediate: true });
-function promote() { auth.promote(); }
+
+const auth = useAuthStore();
+const permissions = usePermissionsStore();
 </script>
 
 <template>
-<main class="screen"><section class="panel stack"><button type="button" @click="promote">Promote</button><p>{{ auth.role }} / {{ permissions.summary }}</p></section></main>
+  <main class="screen">
+    <section class="panel stack">
+      <p class="access">{{ auth.role }} / {{ permissions.summary }}</p>
+      <div class="row">
+        <button type="button" class="promote" @click="auth.promote()">Promote</button>
+        <button type="button" class="reset" @click="auth.reset()">Reset</button>
+      </div>
+    </section>
+  </main>
 </template>
 
 <style scoped>

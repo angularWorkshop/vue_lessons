@@ -1,2 +1,15 @@
 import { defineStore } from 'pinia';
-export const usePermissionsStore = defineStore('permissions', { state: () => ({ summary: 'read only' }), actions: { syncRole(role) { this.summary = role === 'editor' ? 'can edit' : 'read only'; } } });
+import { ROLES, useAuthStore } from './auth-store.js';
+
+const EDIT_FROM = ROLES.indexOf('editor');
+
+export const usePermissionsStore = defineStore('permissions', {
+  getters: {
+    canEdit() {
+      return ROLES.indexOf(useAuthStore().role) >= EDIT_FROM;
+    },
+    summary() {
+      return this.canEdit ? 'can edit' : 'read only';
+    },
+  },
+});
