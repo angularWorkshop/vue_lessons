@@ -1,5 +1,12 @@
+<script setup>
+// TODO: let the parent know when the user wants to clear the search.
+</script>
+
 <template>
-  <section class="empty-state">No products match the current search.</section>
+  <section class="empty-state">
+    <p>No products match the current search.</p>
+    <button type="button" class="clear-search">Clear search</button>
+  </section>
 </template>
 
 <style scoped>

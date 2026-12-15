@@ -10,7 +10,10 @@ const screen = reactive({
   ...capstoneCatalogSeed,
 });
 
-const visibleProducts = computed(() => screen.products.filter(product => product.title.toLowerCase().includes(screen.query.toLowerCase())));
+const visibleProducts = computed(() => {
+  const query = screen.query.trim().toLowerCase();
+  return screen.products.filter(product => product.title.toLowerCase().includes(query));
+});
 </script>
 
 <template>
