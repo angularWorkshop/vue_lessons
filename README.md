@@ -1,24 +1,11 @@
-# Одна повторяющаяся логика для двух списков: собрать общий composable без скрытой магии
-
-## Goal
-
-Р’С‹РЅРµСЃС‚Рё РѕР±С‰СѓСЋ С„РёР»СЊС‚СЂР°С†РёСЋ РІ РѕРґРёРЅ composable Рё РёСЃРїРѕР»СЊР·РѕРІР°С‚СЊ РµРіРѕ РЅРµР·Р°РІРёСЃРёРјРѕ РІ РґРІСѓС… СЃРїРёСЃРєР°С….
-
-## What you are training
-
-- reuse composables without shared accidental state
-- keep two list panels independent
-- read a component that uses one contract twice
+# Directory Shared Composable
 
 ## Task
 
-1. СЃРґРµР»Р°Р№ С‚Р°Рє, С‡С‚РѕР±С‹ РєР°Р¶РґС‹Р№ СЃРїРёСЃРѕРє РІС‹Р·С‹РІР°Р» useDirectoryFilter РѕС‚РґРµР»СЊРЅРѕ
-2. СЃРІСЏР¶Рё РѕР±Р° input СЃРѕ СЃРІРѕРёРј query, Р° РЅРµ СЃ РѕР±С‰РµР№ СЃР»СѓС‡Р°Р№РЅРѕР№ РїРµСЂРµРјРµРЅРЅРѕР№
-3. СѓР±РµРґРёСЃСЊ, С‡С‚Рѕ С„РёР»СЊС‚СЂР°С†РёСЏ РѕРґРЅРѕРіРѕ СЃРїРёСЃРєР° РЅРµ Р»РѕРјР°РµС‚ РІС‚РѕСЂРѕР№
+`src/App.vue` shows two directories, courses and mentors, each with its own search input. Both should run on `useDirectoryFilter` from `src/useDirectoryFilter.js`. Right now the screen calls it once and uses the same result for both lists, the query lives outside the function, and the filter is a stub.
 
-## Run locally
+1. `useDirectoryFilter(items)` keeps its own `query` for every call and returns `query`, `visibleItems` and `updateQuery`.
+2. `visibleItems` keeps the items whose title contains the query, ignoring case and spaces around it; an empty query shows everything.
+3. `App.vue` calls the composable once for `courseItems` and once for `mentorItems`. Typing in one input never changes the other list or input.
 
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: the preview updates and the tests rerun every time you save a file.
