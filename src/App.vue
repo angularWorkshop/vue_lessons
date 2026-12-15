@@ -1,13 +1,12 @@
 <script setup>
-
 </script>
 
 <template>
 <RouterView />
 </template>
 
-<style scoped>
-:global(body) {
+<style>
+body {
   margin: 0;
 }
 
@@ -41,35 +40,21 @@
   flex-wrap: wrap;
 }
 
-button,
 input,
 select {
   font: inherit;
-}
-
-button {
-  border: 0;
-  border-radius: 12px;
-  padding: 10px 14px;
-  background: #2563eb;
-  color: white;
-  cursor: pointer;
-}
-
-button[disabled] {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-input,
-select {
   padding: 10px 12px;
   border-radius: 12px;
   border: 1px solid #cbd5e1;
 }
 
-ul {
+h1,
+h2,
+p {
   margin: 0;
-  padding-left: 20px;
+}
+
+a {
+  color: #2563eb;
 }
 </style>
