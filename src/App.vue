@@ -3,10 +3,23 @@ import { ref } from 'vue';
 
 const isOpen = ref(false);
 const searchInput = ref(null);
+const openButton = ref(null);
+const tags = ref(['vue']);
+const tagInputs = ref([]);
 
 function openSearch() {
   isOpen.value = true;
   searchInput.value?.focus();
+}
+
+function closeSearch() {
+  isOpen.value = false;
+  // TODO: give the focus back to the Open search button.
+}
+
+function addTag() {
+  tags.value.push('');
+  // TODO: put the cursor into the new tag input.
 }
 </script>
 
@@ -14,8 +27,23 @@ function openSearch() {
 <main class="screen">
   <section class="panel stack">
     <h1>Search Focus</h1>
-    <button type="button" @click="openSearch">Open search</button>
-    <input v-if="isOpen" ref="searchInput" placeholder="Search courses" />
+    <button ref="openButton" type="button" class="open" @click="openSearch">Open search</button>
+    <input
+      v-if="isOpen"
+      ref="searchInput"
+      class="search"
+      placeholder="Search courses"
+      @keydown.esc="closeSearch"
+    />
+  </section>
+  <section class="panel stack">
+    <h2>Tags</h2>
+    <ul class="stack">
+      <li v-for="(tag, index) in tags" :key="index">
+        <input ref="tagInputs" v-model="tags[index]" class="tag" placeholder="Tag" />
+      </li>
+    </ul>
+    <button type="button" class="add-tag" @click="addTag">Add tag</button>
   </section>
 </main>
 </template>
